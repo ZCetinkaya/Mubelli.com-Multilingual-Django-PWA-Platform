@@ -41,3 +41,8 @@ This project showcases real-world Django development including PWA support, API 
 
 This repository is shared as a technical case study.
 Some content may be limited or anonymized.
+
+## Author
+
+Developed and maintained by **Zeki Çetinkaya**  
+Python & Django Developer | Linux & Server Administration
