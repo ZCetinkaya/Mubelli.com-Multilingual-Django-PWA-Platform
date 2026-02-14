@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Virtual Environment
+env/
+venv/
+.venv/
+
+# Environment Variables
+.env
+
+# Database
+db.sqlite3
+
+# bildirim
+CEVIRI_RAPORU.md
+
+# Static files (collected)
+static_root/
+staticfiles/
+
+
+# Media uploads
+media/
+
+# Node
+node_modules/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Tailwind (compiled output is tracked, source is tracked)
+# static/dist/output.css is tracked intentionally
+
+# Logs
+*.log
+
+# Claude Code
+.claude/
+
+# Windows artifacts
+nul
