@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mubelli.com</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8fafc; font-family: 'Inter', sans-serif; }
+        .pastel-green { background-color: #d1fae5; }
+        .pastel-blue { background-color: #dbeafe; }
+        .pastel-gold { background-color: #fef3c7; }
+    </style>
+</head>
+<body>
+
+<nav class="bg-white shadow-sm border-b sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+        <div class="font-bold text-xl text-slate-700">Logom</div>
+        <div class="hidden md:flex space-x-6 text-slate-600 font-medium">
+            <a href="#" class="hover:text-emerald-600">Home</a>
+            <a href="#" class="hover:text-emerald-600">Kuran</a>
+            <a href="#" class="hover:text-emerald-600">Hadis</a>
+            <a href="#" class="hover:text-emerald-600">Cevşen</a>
+            <a href="#" class="hover:text-emerald-600">Dualar</a>
+        </div>
+        <select class="bg-slate-100 border-none rounded-md px-2 py-1 text-sm outline-none">
+            <option>TR</option>
+            <option>EN</option>
+            <option>FR</option>
+        </select>
+    </div>
+</nav>
+
+<main class="max-w-6xl mx-auto px-4 py-8">
+
+    <div class="flex flex-col lg:flex-row gap-6 items-start relative">
+        
+        <div class="lg:hidden w-full bg-white p-3 rounded-xl shadow-sm border mb-2 flex justify-between items-center sticky top-16 z-40">
+            <div class="text-xs font-bold text-slate-700">Bakara, 2. Sayfa</div>
+            <div class="flex gap-2">
+                <button class="bg-emerald-50 text-emerald-600 px-3 py-1 rounded-lg text-xs font-bold border border-emerald-100">
+                    <i class="fa-solid fa-check"></i> Okundu
+                </button>
+                <button class="bg-slate-100 text-slate-600 px-3 py-1 rounded-lg text-xs font-bold">
+                    <i class="fa-solid fa-gear"></i> Ayarlar
+                </button>
+            </div>
+        </div>
+
+        <aside class="w-full lg:w-80 space-y-4 lg:sticky lg:top-24">
+
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 group transition-all hover:border-emerald-200">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-bold text-slate-700 text-sm tracking-tight">Okuma Takibi</h3>
+                    <span class="px-2 py-1 bg-emerald-50 text-emerald-600 rounded-md text-[10px] font-bold">OTOMATİK KAYIT</span>
+                </div>
+                <button class="w-full flex items-center justify-center gap-2 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-semibold text-sm transition-all shadow-md shadow-emerald-100">
+                    <i class="fa-solid fa-check-circle"></i> Bu Sayfayı Okudum
+                </button>
+                <p class="text-[11px] text-slate-400 mt-3 text-center italic">Son okuma: Bugün 14:20</p>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+                <h3 class="font-bold text-slate-700 text-sm mb-4 flex items-center">
+                    <i class="fa-solid fa-map-location-dot mr-2 text-blue-500"></i> Mevcut Konum
+                </h3>
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center p-2 bg-slate-50 rounded-lg">
+                        <span class="text-xs text-slate-500 font-medium">Cüz</span>
+                        <span class="text-sm font-bold text-slate-700 underline decoration-blue-200 decoration-2">1. Cüz</span>
+                    </div>
+                    <div class="flex justify-between items-center p-2 bg-slate-50 rounded-lg">
+                        <span class="text-xs text-slate-500 font-medium">Hizb</span>
+                        <span class="text-sm font-bold text-slate-700">1. Hizb</span>
+                    </div>
+                    <div class="flex justify-between items-center p-2 bg-slate-50 rounded-lg">
+                        <span class="text-xs text-slate-500 font-medium">Sayfa</span>
+                        <span class="text-sm font-bold text-slate-700">2 / 604</span>
+                    </div>
+                    <div class="mt-2">
+                        <div class="flex justify-between text-[10px] mb-1">
+                            <span class="text-slate-400">Sure İlerlemesi (Bakara)</span>
+                            <span class="text-emerald-600 font-bold">%5</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                            <div class="bg-emerald-500 h-full w-[5%] transition-all"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+                <h3 class="font-bold text-slate-700 text-sm mb-4 flex items-center">
+                    <i class="fa-solid fa-pen-nib mr-2 text-orange-400"></i> Görünüm Ayarları
+                </h3>
+                <div class="space-y-5">
+                    <div>
+                        <label class="text-[11px] font-bold text-slate-400 uppercase mb-2 block tracking-wider">Hat Tipi</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button class="px-2 py-2 border-2 border-emerald-500 bg-emerald-50 rounded-xl text-xs font-bold text-emerald-700">Uthmanic</button>
+                            <button class="px-2 py-2 border-2 border-transparent bg-slate-50 hover:bg-slate-100 rounded-xl text-xs font-bold text-slate-600 transition">IndoPak</button>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Yazı Boyutu</label>
+                            <span class="text-xs font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded">24px</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <button class="w-10 h-10 flex items-center justify-center bg-slate-50 hover:bg-slate-100 rounded-full border border-slate-200 transition">
+                                <i class="fa-solid fa-minus text-xs text-slate-600"></i>
+                            </button>
+                            <div class="flex-1 h-1.5 bg-slate-100 rounded-full relative">
+                                <div class="absolute left-1/2 -translate-x-1/2 -top-1 w-4 h-4 bg-white border-2 border-emerald-500 rounded-full shadow-sm"></div>
+                            </div>
+                            <button class="w-10 h-10 flex items-center justify-center bg-slate-50 hover:bg-slate-100 rounded-full border border-slate-200 transition">
+                                <i class="fa-solid fa-plus text-xs text-slate-600"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+                <h3 class="font-bold text-slate-700 text-sm mb-4 flex items-center">
+                    <i class="fa-solid fa-tags mr-2 text-purple-500"></i> Ayet Temaları
+                </h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="group flex items-center gap-1.5 px-3 py-1.5 bg-purple-50 hover:bg-purple-100 text-purple-700 rounded-lg text-xs font-semibold border border-purple-100 transition cursor-pointer">
+                        <span class="w-1.5 h-1.5 bg-purple-400 rounded-full"></span> Tevhid
+                    </span>
+                    <span class="group flex items-center gap-1.5 px-3 py-1.5 bg-orange-50 hover:bg-orange-100 text-orange-700 rounded-lg text-xs font-semibold border border-orange-100 transition cursor-pointer">
+                        <span class="w-1.5 h-1.5 bg-orange-400 rounded-full"></span> Ahiret
+                    </span>
+                    <span class="group flex items-center gap-1.5 px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-lg text-xs font-semibold border border-blue-100 transition cursor-pointer">
+                        <span class="w-1.5 h-1.5 bg-blue-400 rounded-full"></span> Mümin Özellikleri
+                    </span>
+                </div>
+            </div>
+
+            <div class="bg-pastel-gold p-5 rounded-2xl border border-amber-200/50">
+                <h3 class="font-bold text-amber-800 text-xs mb-2 uppercase tracking-tighter flex items-center">
+                    <i class="fa-solid fa-lightbulb mr-2"></i> Küçük Bir Bilgi
+                </h3>
+                <p class="text-[12px] text-amber-900 leading-relaxed leading-snug">
+                    Bu sayfada yer alan Bakara 1-5 ayetleri, <strong>"Hürufu Mukatta"</strong> ile başlar ve müminlerin temel vasıflarını sıralar.
+                </p>
+            </div>
+
+        </aside>    
+
+        <section class="flex-1 w-full order-1 lg:order-2">
+
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                
+                <div class="bg-slate-50 border-b px-4 py-3 flex flex-col md:flex-row justify-between items-center gap-4">
+                    
+                    <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
+                        <button class="p-2 hover:bg-white rounded-lg transition text-slate-400 hover:text-emerald-600" title="Yer İşareti">
+                            <i class="fa-solid fa-bookmark"></i>
+                        </button>
+
+                        <select class="bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-[11px] font-bold text-slate-600 outline-none focus:border-emerald-500 transition cursor-pointer min-w-[80px]">
+                            <option>Fatiha</option>
+                            <option selected>Bakara</option>
+                            <option>Âl-i İmrân</option>
+                        </select>
+
+                        <select class="bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-[11px] font-bold text-slate-600 outline-none focus:border-emerald-500 transition cursor-pointer">
+                            <option>1. Cüz</option>
+                            <option selected>2. Cüz</option>
+                            <option>3. Cüz</option>
+                        </select>
+
+                        <div class="flex items-center bg-white border border-slate-200 rounded-lg overflow-hidden focus-within:border-emerald-500 transition">
+                            <input type="number" placeholder="S." class="w-15 px-2 py-1 text-[11px] font-bold text-center outline-none border-r" min="1" max="6236">
+                            <button class="px-3 py-1.5 bg-slate-50 hover:bg-emerald-600 hover:text-white text-slate-500 transition text-[10px] font-black uppercase">
+                                GİT
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between w-full md:w-auto md:justify-end gap-2 md:gap-3 ml-auto">
+                        
+                        <button class="p-2 text-[11px] md:text-xs font-bold text-slate-400 hover:text-slate-600 flex items-center gap-1 transition">
+                            <i class="fa-solid fa-chevron-left text-[9px]"></i> Geri
+                        </button>
+                        
+                        <div class="flex flex-col items-center">
+                            <span class="px-4 py-1 bg-emerald-100 text-emerald-700 rounded-full font-black text-[10px] md:text-xs tracking-tighter shadow-sm border border-emerald-200 whitespace-nowrap">
+                                SAYFA 2
+                            </span>
+                        </div>
+
+                        <button class="p-2 text-[11px] md:text-xs font-bold text-emerald-600 hover:text-emerald-800 flex items-center gap-1 transition">
+                            İleri <i class="fa-solid fa-chevron-right text-[9px]"></i>
+                        </button>
+                        
+                    </div>
+                </div>
+
+                <div class="p-5 md:p-12">
+                    <div dir="rtl" class="leading-[3.5rem] md:leading-[4.5rem] text-right mb-10 font-serif text-2xl md:text-4xl">
+                        <span class="text-slate-800">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</span>
+                        <span class="inline-flex items-center justify-center w-8 h-8 md:w-10 md:h-10 mx-1 md:mx-2 text-[10px] md:text-sm font-sans border border-emerald-200 rounded-full text-emerald-600 align-middle">١</span>
+                        <span class="text-slate-800">الرَّحْمَنِ الرَّحِيمِ</span>
+                        <span class="inline-flex items-center justify-center w-8 h-8 md:w-10 md:h-10 mx-1 md:mx-2 text-[10px] md:text-sm font-sans border border-emerald-200 rounded-full text-emerald-600 align-middle">٢</span>
+                        <span class="text-slate-800">مَالِكِ يَوْمِ الدِّينِ</span>
+                        <span class="inline-flex items-center justify-center w-8 h-8 md:w-10 md:h-10 mx-1 md:mx-2 text-[10px] md:text-sm font-sans border border-emerald-200 rounded-full text-emerald-600 align-middle">٣</span>
+                        <span class="text-slate-800">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</span>
+                        <span class="inline-flex items-center justify-center w-8 h-8 md:w-10 md:h-10 mx-1 md:mx-2 text-[10px] md:text-sm font-sans border border-emerald-200 rounded-full text-emerald-600 align-middle">١</span>
+                        <span class="text-slate-800">الرَّحْمَنِ الرَّحِيمِ</span>
+                        <span class="inline-flex items-center justify-center w-8 h-8 md:w-10 md:h-10 mx-1 md:mx-2 text-[10px] md:text-sm font-sans border border-emerald-200 rounded-full text-emerald-600 align-middle">٢</span>
+                        <span class="text-slate-800">مَالِكِ يَوْمِ الدِّينِ</span>
+                        <span class="inline-flex items-center justify-center w-8 h-8 md:w-10 md:h-10 mx-1 md:mx-2 text-[10px] md:text-sm font-sans border border-emerald-200 rounded-full text-emerald-600 align-middle">٣</span>
+                        <span class="text-slate-800">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</span>
+                        <span class="inline-flex items-center justify-center w-8 h-8 md:w-10 md:h-10 mx-1 md:mx-2 text-[10px] md:text-sm font-sans border border-emerald-200 rounded-full text-emerald-600 align-middle">١</span>
+                        <span class="text-slate-800">الرَّحْمَنِ الرَّحِيمِ</span>
+                        <span class="inline-flex items-center justify-center w-8 h-8 md:w-10 md:h-10 mx-1 md:mx-2 text-[10px] md:text-sm font-sans border border-emerald-200 rounded-full text-emerald-600 align-middle">٢</span>
+                        <span class="text-slate-800">مَالِكِ يَوْمِ الدِّينِ</span>
+                        <span class="inline-flex items-center justify-center w-8 h-8 md:w-10 md:h-10 mx-1 md:mx-2 text-[10px] md:text-sm font-sans border border-emerald-200 rounded-full text-emerald-600 align-middle">٣</span>
+                        <span class="text-slate-800">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</span>
+                        <span class="inline-flex items-center justify-center w-8 h-8 md:w-10 md:h-10 mx-1 md:mx-2 text-[10px] md:text-sm font-sans border border-emerald-200 rounded-full text-emerald-600 align-middle">١</span>
+                        <span class="text-slate-800">الرَّحْمَنِ الرَّحِيمِ</span>
+                        <span class="inline-flex items-center justify-center w-8 h-8 md:w-10 md:h-10 mx-1 md:mx-2 text-[10px] md:text-sm font-sans border border-emerald-200 rounded-full text-emerald-600 align-middle">٢</span>
+                        <span class="text-slate-800">مَالِكِ يَوْمِ الدِّينِ</span>
+                        <span class="inline-flex items-center justify-center w-8 h-8 md:w-10 md:h-10 mx-1 md:mx-2 text-[10px] md:text-sm font-sans border border-emerald-200 rounded-full text-emerald-600 align-middle">٣</span>
+                        <span class="text-slate-800">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</span>
+                        <span class="inline-flex items-center justify-center w-8 h-8 md:w-10 md:h-10 mx-1 md:mx-2 text-[10px] md:text-sm font-sans border border-emerald-200 rounded-full text-emerald-600 align-middle">١</span>
+                        <span class="text-slate-800">الرَّحْمَنِ الرَّحِيمِ</span>
+                        <span class="inline-flex items-center justify-center w-8 h-8 md:w-10 md:h-10 mx-1 md:mx-2 text-[10px] md:text-sm font-sans border border-emerald-200 rounded-full text-emerald-600 align-middle">٢</span>
+                        <span class="text-slate-800">مَالِكِ يَوْمِ الدِّينِ</span>
+                        <span class="inline-flex items-center justify-center w-8 h-8 md:w-10 md:h-10 mx-1 md:mx-2 text-[10px] md:text-sm font-sans border border-emerald-200 rounded-full text-emerald-600 align-middle">٣</span>
+                    </div>
+
+                    <hr class="border-dashed border-slate-200 mb-8">
+
+                    <div class="space-y-6">
+                        <div class="flex gap-3 group">
+                            <span class="flex-shrink-0 w-6 h-6 bg-slate-100 rounded flex items-center justify-center text-[10px] font-bold text-slate-400 group-hover:bg-emerald-50">1</span>
+                            <p class="text-slate-600 leading-relaxed text-xs md:text-sm">Hamd (övme ve övülme), âlemlerin Rabbi Allah'a mahsustur.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between w-full md:w-auto md:justify-end gap-2 md:gap-3 ml-auto">
+                        
+                        <button class="p-2 text-[11px] md:text-xs font-bold text-slate-400 hover:text-slate-600 flex items-center gap-1 transition">
+                            <i class="fa-solid fa-chevron-left text-[9px]"></i> Geri
+                        </button>
+                        
+                        <div class="flex flex-col items-center">
+                            <span class="px-4 py-1 bg-emerald-100 text-emerald-700 rounded-full font-black text-[10px] md:text-xs tracking-tighter shadow-sm border border-emerald-200 whitespace-nowrap">
+                                SAYFA 2
+                            </span>
+                        </div>
+
+                        <button class="p-2 text-[11px] md:text-xs font-bold text-emerald-600 hover:text-emerald-800 flex items-center gap-1 transition">
+                            İleri <i class="fa-solid fa-chevron-right text-[9px]"></i>
+                        </button>
+                        
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <button class="lg:hidden fixed bottom-6 right-6 w-14 h-14 bg-emerald-600 text-white rounded-full shadow-lg z-50 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-cog"></i>
+        </button>
+    </div>
+
+</main>
+
+<footer class="mt-20 py-8 text-center text-slate-400 text-sm">
+    &copy; 2024 Tasarım Rehberi. Tüm hakları saklıdır.
+</footer>
+
+</body>
+</html>

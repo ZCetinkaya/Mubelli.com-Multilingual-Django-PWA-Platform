@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block content %}
+<main class="max-w-6xl mx-auto px-4 py-8">
+    <div class="flex flex-col lg:flex-row gap-6 items-start">
+
+        {% include "__sidebar.html" with module_type="dua" dua_no=dua_no toplam_dua=toplam_dua progress=progress current_font=current_font current_size=current_size translation_list=translation_list current_translation=current_translation current_item_id=current_item_id is_already_read=is_already_read okunanlar=okunanlar dua_ids=dua_ids %}
+
+        <section class="flex-1 w-full space-y-8">
+
+            {# Üst Araç Çubuğu: Seçiciler #}
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 flex flex-wrap gap-4 items-center justify-between">
+                <div class="flex gap-3">
+                    <select onchange="location.href='?dua=' + this.value" class="bg-slate-50 border border-slate-100 rounded-xl px-4 py-2 text-sm outline-none focus:border-emerald-500">
+                        <option value="">{% trans "Dua Seç" %}</option>
+                        {% for d in dua_listesi %}
+                            <option value="{{ d.sira_no }}" {% if dua_no == d.sira_no %}selected{% endif %}>{{ d.sira_no }}. {{ d.baslik }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="flex items-center justify-between w-full md:w-auto md:justify-end gap-2 md:gap-3 ml-auto">
+
+                    {# GERİ BUTONU #}
+                    {% if prev_url %}
+                    <a href="{{ prev_url }}" class="p-2 text-[11px] md:text-xs font-bold text-slate-400 hover:text-slate-600 flex items-center gap-1 transition">
+                        <i class="fa-solid fa-chevron-left text-[9px]"></i> {% trans "Geri" %}
+                    </a>
+                    {% else %}
+                    <span class="p-2 text-[11px] md:text-xs font-bold text-slate-200 flex items-center gap-1 cursor-not-allowed">
+                        <i class="fa-solid fa-chevron-left text-[9px]"></i> {% trans "Geri" %}
+                    </span>
+                    {% endif %}
+
+                    {# MEVCUT KONUM ETİKETİ #}
+                    <div class="flex flex-col items-center">
+                        <span class="px-4 py-1 bg-emerald-100 text-emerald-700 rounded-full font-black text-[10px] md:text-xs tracking-tighter shadow-sm border border-emerald-200 whitespace-nowrap uppercase">
+                            {% trans "DUA" %} {{ dua_no }}
+                        </span>
+                    </div>
+
+                    {# İLERİ BUTONU #}
+                    {% if next_url %}
+                    <a href="{{ next_url }}" class="p-2 text-[11px] md:text-xs font-bold text-emerald-600 hover:text-emerald-800 flex items-center gap-1 transition">
+                        {% trans "İleri" %} <i class="fa-solid fa-chevron-right text-[9px]"></i>
+                    </a>
+                    {% else %}
+                    <span class="p-2 text-[11px] md:text-xs font-bold text-slate-200 flex items-center gap-1 cursor-not-allowed">
+                        {% trans "İleri" %} <i class="fa-solid fa-chevron-right text-[9px]"></i>
+                    </span>
+                    {% endif %}
+
+                </div>
+            </div>
+
+            {# Özel Filtre Butonları #}
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
+                <div class="flex gap-2">
+                    <a href="{% url 'dua:ndx' %}"
+                       class="flex-1 flex items-center justify-center gap-2 py-2 rounded-lg border text-[11px] font-bold transition
+                       {% if view_mode == 'normal' %}border-emerald-500 bg-emerald-500 text-white{% else %}border-emerald-100 bg-emerald-50 text-emerald-700 hover:bg-emerald-100{% endif %}">
+                        <i class="fa-solid fa-book"></i> {% trans "Tamamı" %} ({{ toplam_dua }})
+                    </a>
+                    <a href="{% if view_mode == 'read' %}?{% else %}?view_read=1{% endif %}"
+                       class="flex-1 flex items-center justify-center gap-2 py-2 rounded-lg border text-[11px] font-bold transition
+                       {% if view_mode == 'read' %}border-blue-500 bg-blue-500 text-white{% else %}border-blue-100 bg-blue-50 text-blue-700 hover:bg-blue-100{% endif %}">
+                        <i class="fa-solid fa-check-double"></i> {% trans "Okunanlar" %} ({{ okunanlar|length }})
+                    </a>
+                    <a href="{% if view_mode == 'favs' %}?{% else %}?view_favs=1{% endif %}"
+                       class="flex-1 flex items-center justify-center gap-2 py-2 rounded-lg border text-[11px] font-bold transition
+                       {% if view_mode == 'favs' %}border-rose-500 bg-rose-500 text-white{% else %}border-rose-100 bg-rose-50 text-rose-700 hover:bg-rose-100{% endif %}">
+                        <i class="fa-solid fa-heart"></i> {% trans "Favoriler" %} ({{ favoriler|length }})
+                    </a>
+                    <a href="{% url 'feedback:ndx' unit='dua' location='contenttop' %}" title="{% trans 'Hata/Öneri Bildir' %}" class="p-2 text-slate-300 hover:text-amber-500 transition-colors">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </a>                      
+                </div>
+            </div>
+
+            {% for dua in dualar %}
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                {# Dua Üst Barı #}
+                <div class="px-6 py-4 bg-slate-50/50 border-b flex justify-between items-center">
+
+                    {# SOL TARAF: Butonlar #}
+                    <div class="flex items-center gap-2">
+                        <button onclick="markAsRead('{{ dua.id }}', 'dua')"
+                                id="btn-read-{{ dua.id }}"
+                                class="flex items-center gap-2 px-3 py-1.5 rounded-lg transition border text-xs font-bold
+                                {% if dua.id in okunanlar %}
+                                    bg-emerald-50 text-emerald-600 border-emerald-100
+                                {% else %}
+                                    bg-slate-50 text-slate-400 border-slate-100 hover:text-emerald-600 hover:bg-white
+                                {% endif %}">
+                            <i class="fa-solid {% if dua.id in okunanlar %}fa-check-double{% else %}fa-check-circle{% endif %}"></i>
+                            <span>
+                                {% if dua.id in okunanlar %}
+                                    {% trans "Okundu" %}
+                                {% else %}
+                                    {% trans "Okunacak" %}
+                                {% endif %}
+                            </span>
+                        </button>
+
+                        <button onclick="handleUniversalAction('favorite', 'dua', '{{ dua.id }}', this)"
+                                id="btn-fav-{{ dua.id }}"
+                                class="w-8 h-8 flex items-center justify-center rounded-lg transition border
+                                {% if dua.id in favoriler %}
+                                    text-rose-500 bg-rose-50 border-rose-100
+                                {% else %}
+                                    text-slate-400 bg-slate-50 border-slate-100 hover:text-rose-500 hover:bg-white
+                                {% endif %}">
+                            <i class="{% if dua.id in favoriler %}fa-solid{% else %}fa-regular{% endif %} fa-heart"></i>
+                        </button>
+
+                        <a href="{% url 'feedback:ndx' unit='dua' location=dua_baslik %}" title="{% trans 'Hata/Öneri Bildir' %}" class="p-2 text-slate-300 hover:text-amber-500 transition-colors">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </a>                        
+                    </div>
+
+                    {# SAĞ TARAF: Dua Başlığı #}
+                    <div class="flex items-center gap-2">
+                        <span class="px-3 py-1.5 bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-lg font-bold text-[10px] md:text-xs tracking-tight">
+                            <i class="fa-solid fa-hands-praying mr-1.5"></i>
+                            {{ dua.sira_no }}. {{ dua_baslik }}
+                        </span>
+                    </div>
+                </div>
+
+                <div class="p-8 md:p-10">
+                    {# ARAPÇA ALAN #}
+                    <div dir="rtl" class="text-dynamic leading-[4rem] text-slate-800 text-center font-serif" style="font-size: {{ current_size }}px;">
+                        {% for satir in dua.satirlar.all %}
+                            <span class="inline-block mx-1">
+                                {{ satir.arapca_metin|safe }}
+                                {% if not forloop.last %}
+                                <span class="text-emerald-500/50 mx-2 text-2xl">﴿{{ satir.sira_no }}﴾</span>
+                                {% endif %}
+                            </span>
+                        {% endfor %}
+                    </div>
+
+                    {# TERCÜME ALANI #}
+                    <div class="{% if current_translation == 'none' %}hidden{% endif %} meal-container mt-12 space-y-4 border-t pt-8">
+                        <div class="flex items-center justify-center gap-4 mb-6">
+                            <div class="h-px bg-slate-200 flex-1"></div>
+                            <span class="text-[10px] font-bold text-slate-300 uppercase tracking-widest">{% trans "Tercüme" %}</span>
+                            <div class="h-px bg-slate-200 flex-1"></div>
+                        </div>
+
+                        <div class="grid gap-4">
+                        {% for satir in dua.satirlar.all %}
+                            {% for ceviri in satir.ceviriler.all %}
+                                {% if ceviri.dil_kodu == aktif_dil %}
+                            <div class="flex gap-4 items-start p-3 hover:bg-slate-50 rounded-lg transition">
+                                <span class="flex-shrink-0 w-6 h-6 bg-emerald-50 text-emerald-600 rounded flex items-center justify-center text-[10px] font-bold">{{ satir.sira_no }}</span>
+                                <p class="text-slate-600 text-sm leading-relaxed italic font-medium">{{ ceviri.metin }}</p>
+                            </div>
+                                {% endif %}
+                            {% endfor %}
+                        {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 text-center">
+                <i class="fa-solid fa-hands-praying text-4xl text-slate-300 mb-4"></i>
+                <p class="text-slate-500">{% trans "Gösterilecek dua bulunamadı." %}</p>
+            </div>
+            {% endfor %}
+        </section>
+    </div>
+</main>
+{% endblock %}

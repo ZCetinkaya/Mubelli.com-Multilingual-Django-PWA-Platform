@@ -1,0 +1,190 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block content %}
+<main class="max-w-4xl mx-auto px-4 py-8">
+    <div class="flex justify-between items-center mb-8">
+        <div>
+            <h2 class="text-2xl font-bold text-slate-800">{% trans "Ezan ve Bildirim Ayarları" %}</h2>
+            <p class="text-slate-500 text-sm">{% trans "Vakit geldiğinde veya öncesinde çalacak sesleri seçin." %}</p>
+        </div>
+        <div>
+            <a href="{% url "giris:ndx" %}" class="text-slate-400 hover:text-slate-600 transition flex items-center gap-2 mb-4">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span class="text-sm">{% trans "Ana Sayfaya Dön" %}</span>
+            </a>        
+        </div>
+        <button onclick="toggleAllSilent()" class="px-4 py-2 bg-rose-50 text-rose-600 rounded-full text-sm font-semibold border border-rose-100 hover:bg-rose-100 transition">
+            <i class="fa-solid fa-volume-xmark mr-2"></i>{% trans "Hepsini Sustur" %}
+        </button>
+    </div>
+
+    <div class="grid gap-4">
+        {% for prayer in prayer_list %} 
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 mb-6">
+            <div class="flex items-center gap-3 mb-5 border-b pb-3">
+                <div class="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-600 font-bold">
+                    <i class="fa-solid fa-mosque"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-800">{{ prayer.name }}</h3>
+                <a href="{% url 'feedback:ndx' unit='ayarlar' location=prayer.name %}" title="{% trans 'Hata/Öneri Bildir' %}" class="p-2 text-slate-300 hover:text-amber-500 transition-colors">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </a>  
+            </div>
+
+            <div class="grid gap-4">
+                <div class="flex flex-wrap items-center justify-between p-4 bg-slate-50 rounded-xl gap-4">
+                    <div class="flex items-center gap-2 min-w-[140px]">
+                        <span class="text-sm font-semibold text-slate-600">{% trans "Tam Vaktinde" %}</span>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <select onchange="updateEzanSettings('{{ prayer.id }}', 'at_time_sound', this.value)" class="sound-select p-2 bg-white border rounded-lg text-sm outline-none">
+                            <option value="ezan1.mp3" {% if prayer.current.at_time.sound == 'ezan1.mp3' %}selected{% endif %}>{% trans "Sabah ezanı" %}</option>
+                            <option value="ezan2.mp3" {% if prayer.current.at_time.sound == 'ezan2.mp3' %}selected{% endif %}>{% trans "Oyun kutusu" %}</option>
+                            <option value="ezan3.mp3" {% if prayer.current.at_time.sound == 'ezan3.mp3' %}selected{% endif %}>{% trans "Klasik" %}</option>
+                            <option value="ezan4.mp3" {% if prayer.current.at_time.sound == 'ezan4.mp3' %}selected{% endif %}>{% trans "Ezan 1" %}</option>
+                            <option value="ezan5.mp3" {% if prayer.current.at_time.sound == 'ezan5.mp3' %}selected{% endif %}>{% trans "Ezan 2" %}</option>
+                            <option value="ezan6.mp3" {% if prayer.current.at_time.sound == 'ezan6.mp3' %}selected{% endif %}>{% trans "Ezan 3" %}</option>
+                            <option value="ezan7.mp3" {% if prayer.current.at_time.sound == 'ezan7.mp3' %}selected{% endif %}>{% trans "Ezan 4" %}</option>
+                            <option value="ezan8.mp3" {% if prayer.current.at_time.sound == 'ezan8.mp3' %}selected{% endif %}>{% trans "Ezan 5" %}</option>
+                        </select>
+
+                        <div class="flex items-center gap-1 bg-white rounded-lg border px-1">
+                            <button onclick="playPreviewBySelect(this)" class="p-2 text-slate-400 hover:text-emerald-500 transition">
+                                <i class="fa-solid fa-play"></i>
+                            </button>
+                            <button onclick="stopPreview()" class="p-2 text-slate-400 hover:text-rose-500 transition">
+                                <i class="fa-solid fa-stop"></i>
+                            </button>
+                        </div>
+
+                        <label class="relative inline-flex items-center cursor-pointer ml-2">
+                            <input type="checkbox" onchange="updateEzanSettings('{{ prayer.id }}', 'at_time_enabled', this.checked)" class="sr-only peer" {% if prayer.current.at_time.enabled %}checked{% endif %}>
+                            <div class="w-10 h-5 bg-slate-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:bg-emerald-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all"></div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between p-4 bg-blue-50/30 border border-blue-100 rounded-xl gap-4">
+                    <div class="flex items-center gap-2 min-w-[140px]">
+                        <span class="text-sm font-semibold text-blue-600">{% trans "Vakit Öncesi" %}</span>
+                        <select onchange="updateEzanSettings('{{ prayer.id }}', 'before_time_offset', this.value)" class="text-[11px] font-bold p-1 border-blue-200 border rounded bg-white">
+                            <option value="-5" {% if prayer.current.before_time.offset == '-5' %}selected{% endif %}> 5 {% trans "dk" %}</option>
+                            <option value="-15" {% if prayer.current.before_time.offset == '-15' %}selected{% endif %}> 15 {% trans "dk" %}</option>
+                            <option value="-30" {% if prayer.current.before_time.offset == '-30' %}selected{% endif %}> 30 {% trans "dk" %}</option>
+                        </select>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <select onchange="updateEzanSettings('{{ prayer.id }}', 'before_time_sound', this.value)" class="sound-select p-2 bg-white border rounded-lg text-sm outline-none">
+                            <option value="mblli1.mp3" {% if prayer.current.before_time.sound == "mblli1.mp3" %}selected{% endif %}>{% trans "Bildirim" %} 1</option>
+                            <option value="mblli2.mp3" {% if prayer.current.before_time.sound == "mblli2.mp3" %}selected{% endif %}>{% trans "Bildirim" %} 2</option>
+                            <option value="mblli3.mp3" {% if prayer.current.before_time.sound == "mblli3.mp3" %}selected{% endif %}>{% trans "Bildirim" %} 3</option>
+                            <option value="mblli4.mp3" {% if prayer.current.before_time.sound == "mblli4.mp3" %}selected{% endif %}>{% trans "Bildirim" %} 4</option>
+                            <option value="mblli5.mp3" {% if prayer.current.before_time.sound == "mblli5.mp3" %}selected{% endif %}>{% trans "Bildirim" %} 5</option>
+                            <option value="mblli6.mp3" {% if prayer.current.before_time.sound == "mblli6.mp3" %}selected{% endif %}>{% trans "Bildirim" %} 6</option>
+                            <option value="mblli7.mp3" {% if prayer.current.before_time.sound == "mblli7.mp3" %}selected{% endif %}>{% trans "Bildirim" %} 7</option>
+                            <option value="mblli8.mp3" {% if prayer.current.before_time.sound == "mblli8.mp3" %}selected{% endif %}>{% trans "Bildirim" %} 8</option>
+                            <option value="mblli9.mp3" {% if prayer.current.before_time.sound == "mblli9.mp3" %}selected{% endif %}>{% trans "Bildirim" %} 9</option>
+                            <option value="mblli10.mp3" {% if prayer.current.before_time.sound == "mblli10.mp3" %}selected{% endif %}>{% trans "Bildirim" %} 10</option>
+                            <option value="mblli11.mp3" {% if prayer.current.before_time.sound == "mblli11.mp3" %}selected{% endif %}>{% trans "Bildirim" %} 11</option>
+
+                        </select>
+ 
+                        <div class="flex items-center gap-1 bg-white rounded-lg border px-1">
+                            <button onclick="playPreviewBySelect(this)" class="p-2 text-slate-400 hover:text-blue-500 transition">
+                                <i class="fa-solid fa-play"></i>
+                            </button>
+                            <button onclick="stopPreview()" class="p-2 text-slate-400 hover:text-rose-500 transition">
+                                <i class="fa-solid fa-stop"></i>
+                            </button>
+                        </div>
+
+                        <label class="relative inline-flex items-center cursor-pointer ml-2">
+                            <input type="checkbox" onchange="updateEzanSettings('{{ prayer.id }}', 'before_time_enabled', this.checked)" class="sr-only peer" {% if prayer.current.before_time.enabled %}checked{% endif %}>
+                            <div class="w-10 h-5 bg-slate-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:bg-blue-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</main>
+{% endblock %}
+{% block js %}
+<script>
+const updateUrl = "{% url 'ayarlar:ezanupdate' %}";
+
+function updateEzanSettings(prayerId, key, value) {
+    const payload = {
+        prayer_id: prayerId,
+        key: key,
+        value: value
+    };
+
+    fetch(updateUrl, {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': '{{ csrf_token }}'
+        },
+        body: JSON.stringify(payload)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if(data.status === 'ok') {
+            console.log(
+                "{% blocktrans with p_id=prayerId k_key=key v_value=value %}{{ p_id }} için {{ k_key }} güncellendi: {{ v_value }}{% endblocktrans %}"
+            );
+        }
+    })
+    .catch(err => console.error("{% trans 'Güncelleme hatası:' %}", err));
+}
+
+function playPreviewBySelect(btnElement) {
+    stopPreview();
+
+    // Butonun yanındaki ses seçici select'i bul (sound-select class'ı ile)
+    const container = btnElement.closest('.flex.items-center.gap-3');
+    const select = container.querySelector('select.sound-select');
+
+    if (!select || !select.value) {
+        console.error("{% trans 'Ses dosyası seçilemedi!' %}");
+        return;
+    }
+
+    const soundFile = select.value;
+    const audioPath = "{% static 'sounds' %}/" + soundFile;
+
+    console.log("{% trans 'Oynatılıyor:' %}", audioPath);
+
+    currentPreviewAudio = new Audio(audioPath);
+    currentPreviewAudio.play().catch(e => {
+        console.warn("{% trans 'Ses engellendi.' %}", e);
+        alert("{% trans 'Sesin çalması için sayfada bir yere tıklayın.' %}");
+    });
+}
+
+function stopPreview() {
+    if (currentPreviewAudio) {
+        currentPreviewAudio.pause();
+        currentPreviewAudio.currentTime = 0;
+        currentPreviewAudio = null;
+    }
+}
+
+function toggleAllSilent() {
+    const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+    checkboxes.forEach(cb => {
+        if(cb.checked) {
+            cb.checked = false;
+            cb.dispatchEvent(new Event('change')); 
+        }
+    });
+}
+</script>
+{% endblock js %}

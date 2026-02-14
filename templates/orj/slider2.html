@@ -1,0 +1,154 @@
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="{{ request.LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% trans "Mubelli Canlı Görünüm" %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #000; }
+        
+        /* Dinamik Arka Plan Katmanı */
+        #bgSlider {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: background-image 1.5s ease-in-out;
+            z-index: 1;
+        }
+
+        /* Karartma Katmanı (Okunabilirlik için) */
+        .overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.6) 100%);
+            z-index: 2;
+        }
+
+        .content-layer {
+            position: relative;
+            z-index: 10;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: white;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+        }
+
+        .glass-box {
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+
+<div id="bgSlider"></div>
+<div class="overlay"></div>
+
+<div class="content-layer p-10">
+    <div class="flex justify-between items-start">
+        <h1 id="section-project" class="text-4xl font-black tracking-widest text-emerald-400">MUBELLİ</h1>
+        <div id="section-clock" class="text-right">
+            <div id="digitalClock" class="text-8xl font-light">--:--</div>
+            <div id="currentDate" class="text-2xl opacity-90 font-medium"></div>
+        </div>
+    </div>
+
+    <div id="section-content" class="max-w-5xl mx-auto text-center">
+        <div class="py-6 px-12 rounded-3xl">
+            <span id="label" class="text-emerald-400 uppercase tracking-[0.3em] font-bold text-sm">
+                {% trans "Günün Ayeti" %}
+            </span>
+            <p id="mainText" class="mt-8 text-4xl md:text-5xl leading-tight font-serif italic">
+                "{{ gunun_icerigi.metin }}"
+            </p>
+            <p id="source" class="mt-6 text-xl opacity-80">— {{ gunun_icerigi.kaynak }}</p>
+        </div>
+    </div>
+
+    <div id="section-times" class="glass-box rounded-3xl p-8 grid grid-cols-6 gap-2 text-center">
+        {% for vakit in namaz_vakitleri %}
+        <div class="flex flex-col {% if vakit.is_current %}text-emerald-400 scale-110{% endif %}">
+            <span class="text-xs uppercase opacity-70 mb-1">{{ vakit.ad }}</span>
+            <span class="text-3xl font-bold">{{ vakit.saat }}</span>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div id="settingsPanel" class="fixed right-0 top-0 h-full w-80 bg-black/90 text-white p-8 z-[100] translate-x-full transition-transform duration-300">
+    <h3 class="text-xl font-bold mb-6 border-b border-white/10 pb-2">{% trans "Görünüm Ayarları" %}</h3>
+    
+    <div class="mb-8">
+        <label class="block text-sm opacity-50 mb-3">{% trans "Yazı Boyutu" %}</label>
+        <input type="range" min="20" max="70" value="45" class="w-full accent-emerald-500" oninput="updateFontSize(this.value)">
+    </div>
+
+    <div class="space-y-4">
+        <p class="text-sm opacity-50">{% trans "Bölümleri Göster/Gizle" %}</p>
+        <label class="flex justify-between"><span>{% trans "Saat" %}</span><input type="checkbox" checked onchange="toggleSec('section-clock')"></label>
+        <label class="flex justify-between"><span>{% trans "İçerik" %}</span><input type="checkbox" checked onchange="toggleSec('section-content')"></label>
+        <label class="flex justify-between"><span>{% trans "Vakitler" %}</span><input type="checkbox" checked onchange="toggleSec('section-times')"></label>
+    </div>
+
+    <button onclick="document.documentElement.requestFullscreen()" class="mt-10 w-full border border-emerald-500 text-emerald-500 py-3 rounded-xl hover:bg-emerald-500 hover:text-white transition">
+        {% trans "Tam Ekran" %}
+    </button>
+</div>
+
+<button onclick="toggleSettings()" class="fixed bottom-5 right-5 z-[110] bg-white/10 hover:bg-white/20 p-4 rounded-full backdrop-blur-md transition">
+    <i class="fa-solid fa-sliders text-white"></i>
+</button>
+
+<script>
+    // 1. Resim Değiştirme Sistemi
+    const images = [
+        {% for img in theme.get_images %}
+            "{{ img.image.url }}",
+        {% empty %}
+            "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920"
+        {% endfor %}
+    ];
+    let currentIdx = 0;
+    const bgSlider = document.getElementById('bgSlider');
+
+    function changeBackground() {
+        if(images.length === 0) return;
+        bgSlider.style.backgroundImage = `url('${images[currentIdx]}')`;
+        currentIdx = (currentIdx + 1) % images.length;
+    }
+    setInterval(changeBackground, 15000); // 15 saniyede bir değiştir
+    changeBackground();
+
+    // 2. Saat ve Tarih (Lokalizasyonlu)
+    function updateDateTime() {
+        const now = new Date();
+        const lang = "{{ request.LANGUAGE_CODE|default:'tr' }}";
+        
+        document.getElementById('digitalClock').innerText = now.toLocaleTimeString(lang, {hour: '2-digit', minute:'2-digit'});
+        document.getElementById('currentDate').innerText = now.toLocaleDateString(lang, {day:'numeric', month:'long', year:'numeric', weekday:'long'});
+    }
+    setInterval(updateDateTime, 1000);
+    updateDateTime();
+
+    // 3. Kontrol Fonksiyonları
+    function toggleSettings() {
+        document.getElementById('settingsPanel').classList.toggle('translate-x-0');
+    }
+    function updateFontSize(val) {
+        document.getElementById('mainText').style.fontSize = val + 'px';
+    }
+    function toggleSec(id) {
+        const el = document.getElementById(id);
+        el.classList.toggle('hidden');
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1 @@
+from .kuranview import KuranView

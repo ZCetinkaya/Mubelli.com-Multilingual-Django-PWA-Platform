@@ -1,0 +1,65 @@
+{% load static %}
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10b981">
+    <title>{% trans "Çevrimdışı" %} - Mübelli</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 50%, #d1fae5 100%);
+            min-height: 100vh;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+    <div class="max-w-md w-full text-center">
+        {# Offline Icon #}
+        <div class="mb-8">
+            <div class="w-32 h-32 mx-auto bg-white rounded-full shadow-lg flex items-center justify-center">
+                <i class="fa-solid fa-wifi-slash text-5xl text-slate-300"></i>
+            </div>
+        </div>
+
+        {# Title #}
+        <h1 class="text-3xl font-bold text-slate-800 mb-4">
+            {% trans "Çevrimdışısınız" %}
+        </h1>
+
+        {# Description #}
+        <p class="text-slate-600 mb-8 leading-relaxed">
+            {% trans "İnternet bağlantınız yok gibi görünüyor. Lütfen bağlantınızı kontrol edip tekrar deneyin." %}
+        </p>
+
+        {# Dua #}
+        <div class="bg-white/80 backdrop-blur rounded-2xl p-6 shadow-sm border border-emerald-100 mb-8">
+            <p dir="rtl" class="text-2xl text-emerald-800 font-serif mb-4 leading-relaxed">
+                رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ
+            </p>
+            <p class="text-slate-500 text-sm italic">
+                {% trans "Rabbimiz! Bize dünyada da iyilik ver, ahirette de iyilik ver ve bizi ateş azabından koru." %}
+            </p>
+            <p class="text-xs text-slate-400 mt-2">
+                ({% trans "Bakara" %} 2:201)
+            </p>
+        </div>
+
+        {# Retry Button #}
+        <button onclick="window.location.reload()"
+                class="inline-flex items-center gap-2 px-6 py-3 bg-emerald-600 text-white rounded-xl font-semibold hover:bg-emerald-700 transition shadow-lg shadow-emerald-200">
+            <i class="fa-solid fa-rotate-right"></i>
+            {% trans "Tekrar Dene" %}
+        </button>
+
+        {# Footer #}
+        <p class="mt-8 text-slate-400 text-sm">
+            <i class="fa-solid fa-bullhorn mr-1"></i>
+            Mübelli - {% trans "İlham, Bilgi, İrfan" %}
+        </p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimal Bullhorn İkonu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #f8f9fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        .icon-container {
+            width: 600px;
+            height: 600px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.1),
+                inset 0 0 100px rgba(245, 158, 11, 0.05);
+            border: 15px solid #fef3c7;
+        }
+        
+        .bullhorn-large {
+            font-size: 300px;
+            color: #f59e0b;
+            text-shadow: 0 10px 30px rgba(245, 158, 11, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .bullhorn-large:hover {
+            transform: rotate(-5deg) scale(1.05);
+            text-shadow: 0 15px 40px rgba(245, 158, 11, 0.5);
+        }
+        
+        /* Mobil için */
+        @media (max-width: 700px) {
+            .icon-container {
+                width: 90vw;
+                height: 90vw;
+                max-width: 500px;
+                max-height: 500px;
+            }
+            
+            .bullhorn-large {
+                font-size: 40vw;
+                max-font-size: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="icon-container">
+        <i class="fas fa-bullhorn bullhorn-large"></i>
+    </div>
+</body>
+</html>

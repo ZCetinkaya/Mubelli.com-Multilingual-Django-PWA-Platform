@@ -1,0 +1,287 @@
+{% load static %}
+{% load i18n %}
+
+{% if syf != 'tag' %}
+<div class="lg:hidden w-full bg-white p-3 rounded-xl shadow-sm border mb-1 flex justify-between items-center sticky top-16 z-40">
+    <div class="text-xs font-bold text-slate-700">
+        {% if module_type == 'kuran' %}
+            {{ sure_adi }}, {{ sayfa_no }}. {% trans "Sayfa" %}
+        {% elif module_type == 'hadis' %}
+            {{ kitap_adi }}, {{ hadis_no }}. {% trans "Hadis" %}
+        {% elif module_type == 'cevsen' %}
+            {{ bab_no }}. {% trans "Bab" %}
+        {% else %}
+            {{ dua_baslik }}
+        {% endif %}
+    </div>
+    <div class="flex gap-2 items-center">
+        <a href="{% url 'feedback:ndx' unit=module_type location='mobilesidebar' %}" title="{% trans 'Hata/Öneri Bildir' %}" class="p-2 text-slate-300 hover:text-amber-500 transition-colors">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+        </a>
+        {% if request.GET.aralik != "101-101" or request.GET.bab != "101" %}
+        <button onclick="markAsRead('{{ current_item_id }}', '{{ module_type }}')"
+                class="px-3 py-1 rounded-lg text-xs font-bold border {% if is_already_read %} bg-blue-50 text-blue-600 border-blue-100 {% else %} bg-emerald-50 text-emerald-600 border-emerald-100 {% endif %}">
+            <i class="fa-solid {% if is_already_read %}fa-check-double{% else %}fa-check{% endif %}"></i>
+            {% if is_already_read %}{% trans "Okundu" %}{% else %}{% trans "Okunacak" %}{% endif %}
+        </button>
+        {% endif %}
+        <button onclick="toggleSidebar()"
+                class="bg-slate-100 text-slate-600 px-3 py-1 rounded-lg text-xs font-bold border border-slate-200 active:bg-slate-200">
+            <i class="fa-solid fa-gear"></i>
+        </button>
+    </div>
+</div>
+{% endif %}
+
+<aside class="w-full lg:w-80 space-y-4 lg:top-20">
+    <div class="lg:hidden flex justify-between items-center mb-6 pb-4 border-b">
+        <span class="text-sm font-bold text-slate-500 uppercase tracking-widest">{% trans "Ayarlar" %}</span>
+        <button onclick="toggleSidebar()" class="w-10 h-10 flex items-center justify-center bg-slate-100 text-slate-500 rounded-full hover:bg-red-50 hover:text-red-500 transition-colors">
+            <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+    </div>    
+
+    {% if syf != 'tag' %}
+    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="font-bold text-slate-700 text-sm tracking-tight">{% trans "Okuma Takibi" %}</h3>
+
+            <a href="{% url 'feedback:ndx' unit=module_type location='sidebar' %}" title="{% trans 'Hata/Öneri Bildir' %}" class="p-2 text-slate-300 hover:text-amber-500 transition-colors">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </a>
+        </div>
+        {% if request.GET.aralik == "101-101" or request.GET.bab == "101" %}
+            {# Çoklu mod (aralık seçili veya hadis/dua listesi) - Tümünü okundu yap #}
+            <button id="page-read-btn"
+                    onclick="clearReadHistory('{{ module_type }}')"
+                    class="w-full flex items-center justify-center gap-2 py-3 rounded-xl font-semibold text-sm transition-all shadow-md bg-emerald-600 text-white shadow-emerald-100">
+                <i class="fa-solid fa-check-double"></i>
+                <span>{% trans "Cevşen Tamamlandı" %}</span>
+            </button>
+        {% else %}
+            {% if bab_ids or hadis_ids or dua_ids %}
+                {# Çoklu mod (aralık seçili veya hadis/dua listesi) - Tümünü okundu yap #}
+                <button id="page-read-btn"
+                        onclick="markAllAsRead('{{ module_type }}', {% if bab_ids %}{{ bab_ids|safe }}{% elif hadis_ids %}{{ hadis_ids|safe }}{% else %}{{ dua_ids|safe }}{% endif %})"
+                        class="w-full flex items-center justify-center gap-2 py-3 rounded-xl font-semibold text-sm transition-all shadow-md bg-emerald-600 text-white shadow-emerald-100">
+                    <i class="fa-solid fa-check-double"></i>
+                    <span>{% trans "Tümünü Okudum" %} ({% if bab_ids %}{{ bab_ids|length }}{% elif hadis_ids %}{{ hadis_ids|length }}{% else %}{{ dua_ids|length }}{% endif %})</span>
+                </button>
+            {% else %}
+                {# Tekli mod #}
+                <button id="page-read-btn"
+                        onclick="markAsRead('{{ current_item_id }}', '{{ module_type }}')"
+                        class="w-full flex items-center justify-center gap-2 py-3 rounded-xl font-semibold text-sm transition-all shadow-md
+                        {% if is_already_read %} bg-blue-50 text-blue-600 {% else %} bg-emerald-600 text-white shadow-emerald-100 {% endif %}">
+                    <i class="fa-solid {% if is_already_read %}fa-check-double{% else %}fa-check-circle{% endif %}"></i>
+                    <span>{% if is_already_read %}{% trans "Okundu" %}{% else %}{% trans "Okudum" %}{% endif %}</span>
+                </button>
+            {% endif %}
+        {% endif %}
+    </div>
+
+    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="font-bold text-slate-700 text-sm flex items-center">
+                <i class="fa-solid fa-map-location-dot mr-2 text-blue-500"></i> {% trans "Mevcut Konum" %}
+            </h3>
+            {% if okunanlar|length > 0 or okunan_sayisi > 0 %}
+            <button onclick="clearReadHistory('{{ module_type }}')"
+                    class="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 transition"
+                    title="{% trans 'Okuma geçmişini sıfırla' %}">
+                <i class="fa-solid fa-trash-can text-xs"></i>
+            </button>
+            {% endif %}
+        </div>
+        <div class="space-y-3">
+            {% if module_type == 'kuran' %}
+                <div class="flex justify-between items-center p-2 bg-slate-50 rounded-lg text-xs">
+                    <span class="text-slate-500 font-medium">{% trans "Cüz" %}</span>
+                    <span class="font-bold text-slate-700">{{ cuz_no }}. {% trans "Cüz" %}</span>
+                </div>
+                <div class="flex justify-between items-center p-2 bg-slate-50 rounded-lg text-xs">
+                    <span class="text-slate-500 font-medium">{% trans "Sayfa" %}</span>
+                    <span class="font-bold text-slate-700">{{ sayfa_no }} / 604</span>
+                </div>
+                <div class="flex justify-between items-center p-2 bg-emerald-50 rounded-lg text-xs">
+                    <span class="text-emerald-600 font-medium">{% trans "Okunan Sayfa" %}</span>
+                    <span class="font-bold text-emerald-700">{{ okunan_sayisi|default:0 }} / 604</span>
+                </div>
+            {% elif module_type == 'hadis' %}
+                <div class="flex justify-between items-center p-2 bg-slate-50 rounded-lg text-xs">
+                    <span class="text-slate-500 font-medium">{% trans "Okunan" %}</span>
+                    <span class="font-bold text-slate-700">{{ sayfa_no }} / {{ toplam_hadis }}</span>
+                </div>
+            {% elif module_type == 'cevsen' %}
+                <div class="flex justify-between items-center p-2 bg-slate-50 rounded-lg text-xs">
+                    <span class="text-slate-500 font-medium">{% trans "Bab" %}</span>
+                    <span class="font-bold text-slate-700">{{ bab_no }}. {% trans "Bab" %}</span>
+                </div>
+                <div class="flex justify-between items-center p-2 bg-emerald-50 rounded-lg text-xs">
+                    <span class="text-emerald-600 font-medium">{% trans "Okunan Bab" %}</span>
+                    <span class="font-bold text-emerald-700">{{ okunanlar|length|default:0 }} / 100</span>
+                </div>
+            {% elif module_type == 'dua' %}
+                <div class="flex justify-between items-center p-2 bg-slate-50 rounded-lg text-xs">
+                    <span class="text-slate-500 font-medium">{% trans "Dua" %}</span>
+                    <span class="font-bold text-slate-700">{{ dua_no }}. {% trans "Dua" %}</span>
+                </div>
+                <div class="flex justify-between items-center p-2 bg-emerald-50 rounded-lg text-xs">
+                    <span class="text-emerald-600 font-medium">{% trans "Okunan Dua" %}</span>
+                    <span class="font-bold text-emerald-700">{{ okunanlar|length|default:0 }} / {{ toplam_dua }}</span>
+                </div>
+            {% endif %}
+
+            <div class="mt-2">
+                <div class="flex justify-between text-[10px] mb-1">
+                    <span class="text-slate-400">{% trans "İlerleme" %}</span>
+                    <span class="text-emerald-600 font-bold">%{{ progress|default:0 }}</span>
+                </div>
+                <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                    <div class="bg-emerald-500 h-full transition-all" style="width: {{ progress|default:0 }}%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+        <h3 class="font-bold text-slate-700 text-sm mb-4 flex items-center">
+            <i class="fa-solid fa-book mr-2 text-red-400"></i>
+            {% if module_type == 'kuran' %}{% trans "Meal Seçimi" %}{% else %}{% trans "Tercüme Kaynağı" %}{% endif %}
+        </h3>
+
+        <div class="relative">
+            <select onchange="handleTranslationToggle('{{ module_type }}', this.value)"
+                    class="w-full bg-slate-50 border-2 border-slate-100 text-slate-700 text-xs font-bold rounded-xl px-3 py-2.5 outline-none focus:border-emerald-500 transition-all appearance-none cursor-pointer">
+                
+                <option value="none" {% if current_translation == 'none' %}selected{% endif %}>
+                    🚫 {% trans "Kapalı (Sadece Arapça)" %}
+                </option>
+                
+                {% for meal in translation_list %}
+                    <option value="{{ meal.id }}" {% if current_translation == meal.id %}selected{% endif %}>
+                        📖 {{ meal.name }}
+                    </option>
+                {% endfor %}
+            </select>
+            <div class="absolute inset-y-0 right-3 flex items-center pointer-events-none">
+                <i class="fa-solid fa-chevron-down text-[10px] text-slate-400"></i>
+            </div>
+        </div>
+    </div>    
+
+    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+        <h3 class="font-bold text-slate-700 text-sm mb-4 flex items-center">
+            <i class="fa-solid fa-pen-nib mr-2 text-orange-400"></i> {% trans "Görünüm Ayarları" %}
+        </h3>
+        <div class="space-y-5">
+            {% if module_type != 'dua' %}
+            <div>
+                <label class="text-[11px] font-bold text-slate-400 uppercase mb-2 block tracking-wider">{% trans "Hat Tipi" %}</label>
+                <div class="grid grid-cols-3 gap-1">
+                    <button onclick="updatePreference('font_families', '{{ module_type }}', 'Amiri'); location.reload();"
+                        class="px-2 py-2 border-2 {% if current_font == 'Amiri' or not current_font %}border-emerald-500 bg-emerald-50 text-emerald-700{% else %}border-slate-100 text-slate-500 hover:border-slate-200{% endif %} rounded-xl text-[10px] font-bold transition-all"
+                        title="Amiri - Klasik Arap hattı">
+                        Amiri
+                    </button>
+                    <button onclick="updatePreference('font_families', '{{ module_type }}', 'Uthmanic'); location.reload();"
+                        class="px-2 py-2 border-2 {% if current_font == 'Uthmanic' %}border-emerald-500 bg-emerald-50 text-emerald-700{% else %}border-slate-100 text-slate-500 hover:border-slate-200{% endif %} rounded-xl text-[10px] font-bold transition-all"
+                        title="Uthmanic - Mushaf hattı">
+                        Uthmanic
+                    </button>
+                    <button onclick="updatePreference('font_families', '{{ module_type }}', 'Noto Naskh Arabic'); location.reload();"
+                        class="px-2 py-2 border-2 {% if current_font == 'Noto Naskh Arabic' %}border-emerald-500 bg-emerald-50 text-emerald-700{% else %}border-slate-100 text-slate-500 hover:border-slate-200{% endif %} rounded-xl text-[10px] font-bold transition-all"
+                        title="Noto Naskh - Modern Arap hattı">
+                        Naskh
+                    </button>
+                </div>
+            </div>
+            {% endif %}
+            
+            <div>
+                <label class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-2">{% trans "Yazı Boyutu" %}</label>
+                <div class="flex items-center justify-between gap-2">
+                    <button onclick="changeFontSize(-2, '{{ module_type }}')" class="p-2 bg-slate-50 border rounded-lg hover:bg-slate-100 transition"><i class="fa-solid fa-minus text-slate-600"></i></button>
+                    <span class="text-xs font-bold text-slate-700 bg-slate-100 px-3 py-2 rounded-lg font-size-label">{{ current_size|default:32 }}px</span>
+                    <button onclick="changeFontSize(2, '{{ module_type }}')" class="p-2 bg-slate-50 border rounded-lg hover:bg-slate-100 transition"><i class="fa-solid fa-plus text-slate-600"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if tag_list %}
+    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+        <h3 class="font-bold text-slate-700 text-sm mb-4 flex items-center">
+            <i class="fa-solid fa-tags mr-2 {% if module_type == 'kuran' %}text-purple-500{% else %}text-emerald-500{% endif %}"></i>
+            {% if module_type == 'kuran' %}
+                {% trans "Benzer Temalar" %}
+            {% elif module_type == 'hadis' %}
+                {% trans "Hadis Konuları" %}
+            {% else %}
+                {% trans "İlgili Başlıklar" %}
+            {% endif %}
+        </h3>
+
+        <div class="flex flex-wrap gap-2">
+
+            {% if module_type == 'kuran' and all_tags %}
+            <div class="mb-6 w-full max-w-md mx-auto">
+                <div class="relative">
+                    <select onchange="if(this.value) window.location.href=this.value;" 
+                            class="w-full px-4 py-2.5 bg-white border border-purple-200 rounded-xl text-sm shadow-sm focus:ring-2 focus:ring-purple-500 focus:outline-none appearance-none cursor-pointer">
+                        <option value="">🔍 {% trans "Tüm konular içinde ara..." %}</option>
+                        {% for t in all_tags %}
+                            <option value="{% url 'kuran:tag' t.slug %}">{{ t.baslik }}</option>
+                        {% endfor %}
+                    </select>
+                    <div class="absolute inset-y-0 right-0 flex items-center px-3 pointer-events-none text-purple-400">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            {% if module_type == 'kuran' %}
+                {# Kuran modülü için tag linkleri #}
+                {% for tag in tag_list %}
+                    <a href="{% url 'kuran:tag' tag.slug %}"
+                    class="group flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-purple-50 hover:bg-purple-100 text-purple-700 border-purple-100">
+                        <span class="w-1.5 h-1.5 rounded-full bg-purple-400 group-hover:scale-125 transition-transform"></span>
+                        {{ tag.baslik }}
+                    </a>
+                {% endfor %}
+            {% else %}
+                {% for tag in tag_list %}
+                    {% if module_type == 'hadis' %}
+                        {# Hadis modülü için basit query parametre yapısı #}
+                        <a href="?tag={{ tag }}"
+                        class="group flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-100">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                            {{ tag }}
+                        </a>
+                    {% else %}
+                        {# Diğer modüller için genel yapı #}
+                        <a href="{% if tag.get_absolute_url %}{{ tag.get_absolute_url }}{% else %}?tag={{ tag }}{% endif %}"
+                        class="group flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-100">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                            {{ tag.name|default:tag }}
+                        </a>
+                    {% endif %}
+                {% endfor %}
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+
+    {% if extra_info %}
+    <div class="bg-pastel-gold p-5 rounded-2xl border border-amber-200/50">
+        <h3 class="font-bold text-amber-800 text-xs mb-2 uppercase tracking-tighter flex items-center">
+            <i class="fa-solid fa-lightbulb mr-2"></i> {% trans "Küçük Bir Bilgi" %}
+        </h3>
+        <p class="text-[12px] text-amber-900 leading-snug">
+            {{ extra_info|safe }}
+        </p>
+    </div>
+    {% endif %}
+</aside>

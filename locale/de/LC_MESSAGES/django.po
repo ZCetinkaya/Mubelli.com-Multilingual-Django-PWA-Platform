@@ -1,0 +1,1438 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-01-20 09:30+0100\n"
+"PO-Revision-Date: 2026-01-19 23:10+0100\n"
+"Last-Translator: Gemini AI\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: .\apps\cevsen\views.py:159 .\apps\dua\views.py:137
+msgid "Türkçe Meali"
+msgstr "Türkische Bedeutung"
+
+#: .\apps\core\models\city.py:7 .\apps\core\models\country.py:14
+msgid "Ülke"
+msgstr "Land"
+
+#: .\apps\core\models\city.py:8 .\apps\core\models\country.py:7
+msgid "Diyanet ID"
+msgstr "Diyanet-ID"
+
+#: .\apps\core\models\city.py:9
+msgid "Şehir Adı"
+msgstr "Stadtname"
+
+#: .\apps\core\models\city.py:10 .\apps\core\models\country.py:9
+msgid "İngilizce Adı"
+msgstr "Englischer Name"
+
+#: .\apps\core\models\city.py:11 .\apps\core\models\country.py:11
+msgid "Aktif mi?"
+msgstr "Aktiv?"
+
+#: .\apps\core\models\city.py:12
+msgid "Diyanet URL"
+msgstr "Diyanet-URL"
+
+#: .\apps\core\models\city.py:18
+msgid "Şehir"
+msgstr "Stadt"
+
+#: .\apps\core\models\city.py:19
+msgid "Şehirler"
+msgstr "Städte"
+
+#: .\apps\core\models\country.py:8
+msgid "Ülke Adı"
+msgstr "Landesname"
+
+#: .\apps\core\models\country.py:10
+msgid "Ülke Kodu"
+msgstr "Ländercode"
+
+#: .\apps\core\models\country.py:15
+msgid "Ülkeler"
+msgstr "Länder"
+
+#: .\apps\core\models\languages.py:7
+msgid "Dil Kodu"
+msgstr "Sprachcode"
+
+#: .\apps\core\models\languages.py:8
+msgid "Dil Adı"
+msgstr "Sprachname"
+
+#: .\apps\core\models\languages.py:9
+msgid "Yerel Ad"
+msgstr "Lokaler Name"
+
+#: .\apps\core\models\languages.py:10
+msgid "Quran.com Meal için kod"
+msgstr "Code für Quran.com Übersetzung"
+
+#: .\apps\core\models\languages.py:12
+msgid "Yazım Yönü"
+msgstr "Schreibrichtung"
+
+#: .\apps\core\models\languages.py:20
+msgid "Dil"
+msgstr "Sprache"
+
+#: .\apps\core\models\languages.py:21
+msgid "Diller"
+msgstr "Sprachen"
+
+#: .\apps\dua\models.py:6
+msgid "Dua Gösterim Sırası"
+msgstr "Anzeigereihenfolge der Bittgebete"
+
+#: .\apps\dua\models.py:11 .\templates\__sidebar.html:12
+#: .\templates\__sidebar.html:117 .\templates\__sidebar.html:118
+#: .\templates\giris\ndx.html:173 .\templates\giris\ndx.html:203
+msgid "Bab"
+msgstr "Abschnitt (Bab)"
+
+#: .\apps\dua\models.py:12 .\templates\cevsen\ndx.html:26
+msgid "Bablar"
+msgstr "Abschnitte"
+
+#: .\apps\dua\models.py:23 .\apps\dua\models.py:49
+msgid "Çeviri Metni"
+msgstr "Übersetzungstext"
+
+#: .\apps\dua\models.py:32
+msgid "Arapça"
+msgstr "Arabisch"
+
+msgid "Namaz vakitleri, şehir seçimi veya konum bulma ile ilgili bir sorun mu yaşıyorsunuz?"
+msgstr "Haben Sie Probleme mit Gebetszeiten, der Stadtauswahl oder der Standorterkennung?"
+
+msgid "Giriş sayfasındaki görseller veya vakit gösterge paneli hakkında öneriniz mi var?"
+msgstr "Haben Sie Vorschläge für die Bilder auf der Startseite oder das Gebetszeiten-Dashboard?"
+
+msgid "Günlük değişen içeriklerin (Ayet/Hadis/Cevşen) seçimi veya görünümü hakkında ne düşünüyorsunuz?"
+msgstr "Was denken Sie über die Auswahl oder das Erscheinungsbild der täglich wechselnden Inhalte (Vers/Hadith/Jawshan)?"
+
+msgid "'Kaldığım Yer' takibinde bir senkronizasyon hatası mı fark ettiniz?"
+msgstr "Haben Sie einen Synchronisationsfehler im 'Wo ich aufgehört habe'-Tracker bemerkt?"
+
+msgid "Favorilere ekleme veya favori listesinin yönetimi hakkında geri bildiriminiz nedir?"
+msgstr "Wie ist Ihr Feedback zum Hinzufügen von Favoriten oder zur Verwaltung der Favoritenliste?"
+
+msgid "Kur'an paneli; font ayarları, etiketler veya tamamlanma yüzdesi hesaplaması hakkında öneriniz mi var?"
+msgstr "Haben Sie Vorschläge für das Koran-Panel; Schrifteinstellungen, Tags oder die Berechnung des Prozentsatzes der Fertigstellung?"
+
+msgid "Mobil menüdeki ayarlar veya okundu işaretleme butonuyla ilgili bir sorun mu var?"
+msgstr "Gibt es ein Problem mit den Einstellungen im mobilen Menü oder der 'Als gelesen markieren'-Schaltfläche?"
+
+msgid "{val}. sayfa içeriği, Arapça metin veya meal kısmında bir hata mı fark ettiniz?"
+msgstr "Haben Sie einen Fehler im Inhalt von Seite {val}, im arabischen Text oder in der Übersetzung bemerkt?"
+
+msgid "Konu etiketleri paneli ve filtreleme seçenekleri hakkında geri bildiriminiz..."
+msgstr "Ihr Feedback zum Themen-Tags-Panel und den Filteroptionen..."
+
+msgid "Bu etiket altındaki ayetlerin gruplandırılması veya doğruluğu hakkında ne düşünüyorsunuz?"
+msgstr "Was denken Sie über die Gruppierung oder Richtigkeit der Verse unter diesem Tag?"
+
+msgid "{val} ID'li ayet ve bu ayete atanmış etiketler hakkında bir öneriniz mi var?"
+msgstr "Haben Sie einen Vorschlag zu dem Vers mit der ID {val} und den ihm zugewiesenen Tags?"
+
+msgid "Hadis paneli; okuma takibi, font ayarları veya tamamlanma oranı hakkında öneriniz mi var?"
+msgstr "Haben Sie Vorschläge für das Hadith-Panel; Lesetracker, Schrifteinstellungen oder Abschlussrate?"
+
+msgid "Mobil görünümde 'Tümünü Okundu' veya ayarlar butonuyla ilgili bir hata mı var?"
+msgstr "Gibt es einen Fehler bei der Schaltfläche 'Alle als gelesen markieren' oder den Einstellungen in der mobilen Ansicht?"
+
+msgid "Hadis filtreleme seçenekleri veya etiket seçimi hakkında ne düşünüyorsunuz?"
+msgstr "Was denken Sie über die Hadith-Filteroptionen oder die Tag-Auswahl?"
+
+msgid "{val} numaralı hadisin metni veya kaynağı hakkında bir hata mı fark ettiniz?"
+msgstr "Haben Sie einen Fehler im Text oder in der Quelle des Hadith Nummer {val} bemerkt?"
+
+msgid "Cevşen takip paneli; Bab ilerlemesi veya yazı tipi ayarları hakkında geri bildiriminiz..."
+msgstr "Ihr Feedback zum Jawshan-Tracking-Panel; Bab-Fortschritt oder Schrifteinstellungen..."
+
+msgid "Mobil Cevşen ayarları veya okundu işaretleme butonları sorunsuz çalışıyor mu?"
+msgstr "Funktionieren die mobilen Jawshan-Einstellungen oder die 'Als gelesen markieren'-Schaltflächen ordnungsgemäß?"
+
+msgid "Bab seçimi veya bölümler arası geçiş filtreleri hakkında öneriniz mi var?"
+msgstr "Haben Sie einen Vorschlag zur Bab-Auswahl oder zu Filtern für den Übergang zwischen Abschnitten?"
+
+msgid "{val}. Bab metni veya okunuşu hakkında bir hata mı fark ettiniz?"
+msgstr "Haben Sie einen Fehler im Text oder in der Rezitation von Bab {val} bemerkt?"
+
+msgid "Dualar bölümündeki yazı tipi ve ekran ayarları hakkında bir öneriniz mi var?"
+msgstr "Haben Sie einen Vorschlag für die Schrift- und Anzeigeeinstellungen im Bereich Gebete?"
+
+msgid "Mobil cihazınızda dua okuma ve ayarlar paneli nasıl görünüyor?"
+msgstr "Wie sieht das Gebetslese- und Einstellungsfenster auf Ihrem Mobilgerät aus?"
+
+msgid "Dua kategorileri veya arama/filtreleme alanı hakkında geri bildiriminiz..."
+msgstr "Ihr Feedback zu Gebetskategorien oder zum Such-/Filterbereich..."
+
+msgid "'{val}' : içeriği veya metni hakkında bir hata mı fark ettiniz?"
+msgstr "Haben Sie einen Fehler im Inhalt oder Text von '{val}' bemerkt?"
+
+msgid "{val} vakti için ezan sesi seçimi veya bildirim ayarları hakkında bir sorun mu yaşıyorsunuz?"
+msgstr "Haben Sie Probleme mit der Adhan-Soundauswahl oder den Benachrichtigungseinstellungen für die Zeit {val}?"
+
+msgid "Mübelli projesi hakkında genel bir öneriniz veya bana iletmek istediğiniz bir mesajınız mı var?"
+msgstr "Haben Sie einen allgemeinen Vorschlag für das Mübelli-Projekt oder eine Nachricht, die Sie mir senden möchten?"
+
+msgid "Öneri"
+msgstr "Vorschlag"
+
+msgid "Geri bildiriminizi onaylayın"
+msgstr "Bestätigen Sie Ihr Feedback"
+
+msgid "Geri bildiriminizi kaydedebilmemiz için lütfen aşağıdaki linke tıklayın:\n\n{url}"
+msgstr "Um Ihr Feedback zu speichern, klicken Sie bitte auf den untenstehenden Link:\n\n{url}"
+
+msgid "Hoşgeldiniz"
+msgstr "Willkommen"
+
+#: .\apps\feedback\forms.py:91 .\apps\feedback\forms.py:125
+msgid "Bize nasıl yardımcı olabilirsiniz?"
+msgstr "Wie können Sie uns helfen?"
+
+#: .\apps\feedback\forms.py:120
+msgid "örnek: kullanici@mail.com"
+msgstr "Beispiel: benutzer@mail.com"
+
+#: .\apps\feedback\models.py:8 .\templates\base.html:666
+#: .\templates\base.html:670
+msgid "Hata"
+msgstr "Fehler"
+
+#: .\apps\hadis\models.py:7
+msgid "Sistem Adı"
+msgstr "Systemname"
+
+#: .\apps\hadis\models.py:8 .\apps\hadis\models.py:41 .\apps\slide\models.py:10
+#: .\apps\slide\models.py:39
+msgid "Aktif"
+msgstr "Aktiv"
+
+#: .\apps\hadis\models.py:9 .\apps\slide\models.py:11 .\apps\slide\models.py:40
+msgid "Sıra"
+msgstr "Reihenfolge"
+
+#: .\apps\hadis\models.py:12
+msgid "Hadis Kaynağı"
+msgstr "Hadith-Quelle"
+
+#: .\apps\hadis\models.py:13
+msgid "Hadis Kaynakları"
+msgstr "Hadith-Quellen"
+
+#: .\apps\hadis\models.py:23
+msgid "Kitap Adı"
+msgstr "Buchtitel"
+
+#: .\apps\hadis\models.py:27
+msgid "Kaynak Çevirisi"
+msgstr "Quellenübersetzung"
+
+#: .\apps\hadis\models.py:28
+msgid "Kaynak Çevirileri"
+msgstr "Quellenübersetzungen"
+
+#: .\apps\hadis\models.py:33
+msgid "Sahih"
+msgstr "Sahih"
+
+#: .\apps\hadis\models.py:34
+msgid "Hasen"
+msgstr "Hasan"
+
+#: .\apps\hadis\models.py:35
+msgid "Zayıf"
+msgstr "Da'if (Schwach)"
+
+#: .\apps\hadis\models.py:38
+msgid "Hadis No"
+msgstr "Hadith-Nr."
+
+#: .\apps\hadis\models.py:39 .\apps\hadis\models.py:65
+msgid "Hadis Metni"
+msgstr "Hadith-Text"
+
+#: .\apps\hadis\models.py:47 .\templates\__sidebar.html:10
+#: .\templates\base.html:228 .\templates\base.html:294
+#: .\templates\giris\ndx.html:198
+msgid "Hadis"
+msgstr "Hadith"
+
+#: .\apps\hadis\models.py:48
+msgid "Hadisler"
+msgstr "Hadithe"
+
+#: .\apps\hadis\models.py:66
+msgid "Ravi"
+msgstr "Überlieferer"
+
+#: .\apps\hadis\models.py:67
+msgid "Etiketler"
+msgstr "Tags"
+
+#: .\apps\hadis\models.py:71
+msgid "Hadis İçeriği"
+msgstr "Hadith-Inhalt"
+
+#: .\apps\hadis\models.py:72
+msgid "Hadis İçerikleri"
+msgstr "Hadith-Inhalte"
+
+#: .\apps\hadis\views\hadisview.py:149
+msgid "Varsayılan Tercüme"
+msgstr "Standardübersetzung"
+
+#: .\apps\slide\admin.py:25
+msgid "Önizleme"
+msgstr "Vorschau"
+
+#: .\apps\slide\admin.py:37
+msgid "Temel Bilgiler"
+msgstr "Basisinformationen"
+
+#: .\apps\slide\admin.py:40 .\apps\slide\admin.py:121
+msgid "Durum ve Sıralama"
+msgstr "Status und Sortierung"
+
+#: .\apps\slide\admin.py:43 .\apps\slide\admin.py:124
+msgid "Sistem Bilgileri"
+msgstr "Systeminformationen"
+
+#: .\apps\slide\admin.py:47
+msgid "Resim Önizleme"
+msgstr "Bildvorschau"
+
+#: .\apps\slide\admin.py:62
+msgid "Resim Sayısı"
+msgstr "Anzahl der Bilder"
+
+#: .\apps\slide\admin.py:67
+msgid "Kayıt henüz kaydedilmemiş"
+msgstr "Datensatz noch nicht gespeichert"
+
+#: .\apps\slide\admin.py:72
+msgid "Henüz resim eklenmemiş"
+msgstr "Noch keine Bilder hinzugefügt"
+
+#: .\apps\slide\admin.py:100
+msgid "Resimler yüklenirken bir hata oluştu"
+msgstr "Fehler beim Laden der Bilder"
+
+#: .\apps\slide\admin.py:102
+msgid "Aktif Resimler"
+msgstr "Aktive Bilder"
+
+#: .\apps\slide\admin.py:115
+msgid "Resim Bilgileri"
+msgstr "Bildinformationen"
+
+#: .\apps\slide\admin.py:118
+msgid "İlişkiler"
+msgstr "Beziehungen"
+
+#: .\apps\slide\admin.py:142 .\apps\slide\models.py:36
+#: .\templates\giris\ndx.html:128
+msgid "Resim"
+msgstr "Bild"
+
+#: .\apps\slide\admin.py:152
+msgid "Resim yüklenemedi"
+msgstr "Bild konnte nicht geladen werden"
+
+#: .\apps\slide\admin.py:153
+msgid "Resim bulunamadı"
+msgstr "Bild nicht gefunden"
+
+#: .\apps\slide\admin.py:154
+msgid "Büyük Önizleme"
+msgstr "Große Vorschau"
+
+#: .\apps\slide\admin.py:166
+msgid "Slider Yönetim Paneli"
+msgstr "Slider-Verwaltungspanel"
+
+#: .\apps\slide\admin.py:167
+msgid "Slider Yönetimi"
+msgstr "Slider-Verwaltung"
+
+#: .\apps\slide\admin.py:168
+msgid "Yönetim Paneline Hoşgeldiniz"
+msgstr "Willkommen im Verwaltungspanel"
+
+#: .\apps\slide\admin.py:172
+msgid "Seçili resimleri aktif yap"
+msgstr "Ausgewählte Bilder aktivieren"
+
+#: .\apps\slide\admin.py:177
+msgid "Seçili resimleri pasif yap"
+msgstr "Ausgewählte Bilder deaktivieren"
+
+#: .\apps\slide\admin.py:182
+msgid "Seçili temaları aktif yap"
+msgstr "Ausgewählte Themes aktivieren"
+
+#: .\apps\slide\admin.py:187
+msgid "Seçili temaları pasif yap"
+msgstr "Ausgewählte Themes deaktivieren"
+
+#: .\apps\slide\forms.py:13
+msgid "--- Kendi resimleri yükle ---"
+msgstr "--- Eigene Bilder hochladen ---"
+
+#: .\apps\slide\models.py:7
+msgid "Tema Adı"
+msgstr "Theme-Name"
+
+#: .\apps\slide\models.py:8
+msgid "Theme Name (English)"
+msgstr "Theme Name (English)"
+
+#: .\apps\slide\models.py:9
+msgid "Açıklama"
+msgstr "Beschreibung"
+
+#: .\apps\slide\models.py:12 .\apps\slide\models.py:41
+msgid "Oluşturma Tarihi"
+msgstr "Erstellungsdatum"
+
+#: .\apps\slide\models.py:13
+msgid "Güncelleme Tarihi"
+msgstr "Aktualisierungsdatum"
+
+#: .\apps\slide\models.py:16
+msgid "Slider Teması"
+msgstr "Slider-Theme"
+
+#: .\apps\slide\models.py:17
+msgid "Slider Temaları"
+msgstr "Slider-Themes"
+
+#: .\apps\slide\models.py:34
+msgid "Tema"
+msgstr "Theme"
+
+#: .\apps\slide\models.py:37
+msgid "Başlık"
+msgstr "Titel"
+
+#: .\apps\slide\models.py:38
+msgid "Alt Metin"
+msgstr "Alt-Text"
+
+#: .\apps\slide\models.py:44
+msgid "Slider Resmi"
+msgstr "Slider-Bild"
+
+#: .\apps\slide\models.py:45
+msgid "Slider Resimleri"
+msgstr "Slider-Bilder"
+
+#: .\apps\slide\views.py:90 .\templates\giris\ndx.html:70
+msgid "İmsak"
+msgstr "Imsak"
+
+#: .\apps\slide\views.py:91 .\templates\giris\ndx.html:71
+msgid "Güneş"
+msgstr "Sonnenaufgang"
+
+#: .\apps\slide\views.py:92 .\templates\giris\ndx.html:74
+msgid "Öğle"
+msgstr "Dhuhr"
+
+#: .\apps\slide\views.py:93 .\templates\giris\ndx.html:78
+msgid "İkindi"
+msgstr "Asr"
+
+#: .\apps\slide\views.py:94 .\templates\giris\ndx.html:79
+msgid "Akşam"
+msgstr "Maghrib"
+
+#: .\apps\slide\views.py:95 .\templates\giris\ndx.html:80
+msgid "Yatsı"
+msgstr "Ischa"
+
+#: .\apps\slide\views.py:114 .\templates\giris\ndx.html:150
+#: .\templates\orj\slider2.html:66
+msgid "Günün Ayeti"
+msgstr "Vers des Tages"
+
+#: .\apps\slide\views.py:124 .\templates\giris\ndx.html:160
+msgid "Günün Hadisi"
+msgstr "Hadith des Tages"
+
+#: .\apps\slide\views.py:134 .\templates\giris\ndx.html:170
+msgid "Cevşen'den İnciler"
+msgstr "Perlen aus Jawshan"
+
+#: .\apps\slide\views.py:141 .\templates\orj\slider2.html:7
+msgid "Mubelli Canlı Görünüm"
+msgstr "Mubelli Live-Ansicht"
+
+#: .\fls\settings.py:119
+msgid "Türkçe"
+msgstr "Türkisch"
+
+#: .\fls\settings.py:120
+msgid "English"
+msgstr "Englisch"
+
+#: .\fls\settings.py:121
+msgid "French"
+msgstr "Französisch"
+
+#: .\fls\settings.py:122
+msgid "German"
+msgstr "Deutsch"
+
+#: .\fls\settings.py:123
+msgid "Dutch"
+msgstr "Niederländisch"
+
+#: .\templates\__sidebar.html:8 .\templates\__sidebar.html:103
+#: .\templates\kuran\tag.html:84
+msgid "Sayfa"
+msgstr "Seite"
+
+#: .\templates\__sidebar.html:18 .\templates\__sidebar.html:49
+#: .\templates\cevsen\ndx.html:91 .\templates\cevsen\ndx.html:134
+#: .\templates\core\ndx.html:31 .\templates\dua\ndx.html:74
+#: .\templates\dua\ndx.html:116 .\templates\giris\ndx.html:110
+#: .\templates\giris\ndx.html:141 .\templates\giris\ndx.html:178
+#: .\templates\giris\ndx.html:208 .\templates\giris\ndx.html:233
+#: .\templates\hadis\ndx.html:69 .\templates\hadis\ndx.html:110
+#: .\templates\kuran\ndx.html:64 .\templates\kuran\ndx.html:143
+#: .\templates\kuran\tag.html:48 .\templates\kuran\tag.html:89
+msgid "Hata/Öneri Bildir"
+msgstr "Fehler/Vorschlag melden"
+
+#: .\templates\__sidebar.html:25 .\templates\__sidebar.html:77
+#: .\templates\base.html:519 .\templates\base.html:555
+#: .\templates\base.html:571 .\templates\base.html:605
+#: .\templates\cevsen\ndx.html:116 .\templates\dua\ndx.html:98
+#: .\templates\hadis\ndx.html:93
+msgid "Okundu"
+msgstr "Gelesen"
+
+#: .\templates\__sidebar.html:25 .\templates\cevsen\ndx.html:118
+#: .\templates\dua\ndx.html:100 .\templates\hadis\ndx.html:95
+msgid "Okunacak"
+msgstr "Zu lesen"
+
+#: .\templates\__sidebar.html:38
+msgid "Ayarlar"
+msgstr "Einstellungen"
+
+#: .\templates\__sidebar.html:47
+msgid "Okuma Takibi"
+msgstr "Lese-Verlauf"
+
+#: .\templates\__sidebar.html:59
+msgid "Cevşen Tamamlandı"
+msgstr "Jawshan abgeschlossen"
+
+#: .\templates\__sidebar.html:68
+msgid "Tümünü Okudum"
+msgstr "Alles gelesen"
+
+#: .\templates\__sidebar.html:77
+msgid "Okudum"
+msgstr "Gelesen"
+
+#: .\templates\__sidebar.html:86
+msgid "Mevcut Konum"
+msgstr "Aktuelle Position"
+
+#: .\templates\__sidebar.html:91
+msgid "Okuma geçmişini sıfırla"
+msgstr "Lese-Verlauf zurücksetzen"
+
+#: .\templates\__sidebar.html:99 .\templates\__sidebar.html:100
+#: .\templates\kuran\ndx.html:25 .\templates\kuran\ndx.html:26
+#: .\templates\kuran\ndx.html:27 .\templates\kuran\ndx.html:28
+#: .\templates\kuran\ndx.html:29 .\templates\kuran\ndx.html:30
+#: .\templates\kuran\ndx.html:31 .\templates\kuran\ndx.html:32
+#: .\templates\kuran\ndx.html:33 .\templates\kuran\ndx.html:34
+#: .\templates\kuran\ndx.html:35 .\templates\kuran\ndx.html:36
+#: .\templates\kuran\ndx.html:37 .\templates\kuran\ndx.html:38
+#: .\templates\kuran\ndx.html:39 .\templates\kuran\ndx.html:40
+#: .\templates\kuran\ndx.html:41 .\templates\kuran\ndx.html:42
+#: .\templates\kuran\ndx.html:43 .\templates\kuran\ndx.html:44
+#: .\templates\kuran\ndx.html:45 .\templates\kuran\ndx.html:46
+#: .\templates\kuran\ndx.html:47 .\templates\kuran\ndx.html:48
+#: .\templates\kuran\ndx.html:49 .\templates\kuran\ndx.html:50
+#: .\templates\kuran\ndx.html:51 .\templates\kuran\ndx.html:52
+#: .\templates\kuran\ndx.html:53 .\templates\kuran\ndx.html:54
+msgid "Cüz"
+msgstr "Dschuz"
+
+#: .\templates\__sidebar.html:107
+msgid "Okunan Sayfa"
+msgstr "Gelesene Seite"
+
+#: .\templates\__sidebar.html:112
+msgid "Okunan"
+msgstr "Gelesen"
+
+#: .\templates\__sidebar.html:121
+msgid "Okunan Bab"
+msgstr "Gelesener Abschnitt"
+
+#: .\templates\__sidebar.html:126 .\templates\__sidebar.html:127
+msgid "Dua"
+msgstr "Dua"
+
+#: .\templates\__sidebar.html:130
+msgid "Okunan Dua"
+msgstr "Gelesenes Dua"
+
+#: .\templates\__sidebar.html:137
+msgid "İlerleme"
+msgstr "Fortschritt"
+
+#: .\templates\__sidebar.html:151
+msgid "Meal Seçimi"
+msgstr "Übersetzung wählen"
+
+#: .\templates\__sidebar.html:151
+msgid "Tercüme Kaynağı"
+msgstr "Übersetzungsquelle"
+
+#: .\templates\__sidebar.html:159
+msgid "Kapalı (Sadece Arapça)"
+msgstr "Aus (Nur Arabisch)"
+
+#: .\templates\__sidebar.html:176 .\templates\orj\slider2.html:86
+msgid "Görünüm Ayarları"
+msgstr "Ansichtseinstellungen"
+
+#: .\templates\__sidebar.html:181
+msgid "Hat Tipi"
+msgstr "Schriftart (Hat)"
+
+#: .\templates\__sidebar.html:203 .\templates\orj\slider2.html:89
+msgid "Yazı Boyutu"
+msgstr "Schriftgröße"
+
+#: .\templates\__sidebar.html:218
+msgid "Benzer Temalar"
+msgstr "Ähnliche Themes"
+
+#: .\templates\__sidebar.html:220
+msgid "Hadis Konuları"
+msgstr "Hadith-Themen"
+
+#: .\templates\__sidebar.html:222
+msgid "İlgili Başlıklar"
+msgstr "Verwandte Themen"
+
+#: .\templates\__sidebar.html:233
+msgid "Tüm konular içinde ara..."
+msgstr "In allen Themen suchen..."
+
+#: .\templates\__sidebar.html:280
+msgid "Küçük Bir Bilgi"
+msgstr "Kleine Info"
+
+#: .\templates\base.html:222
+msgid "Home"
+msgstr "Startseite"
+
+#: .\templates\base.html:225 .\templates\base.html:290
+#: .\templates\giris\ndx.html:193
+msgid "Kuran"
+msgstr "Heiliger Koran"
+
+#: .\templates\base.html:231 .\templates\base.html:298
+#: .\templates\giris\ndx.html:203
+msgid "Cevşen"
+msgstr "Jawshan"
+
+#: .\templates\base.html:234 .\templates\base.html:302
+msgid "Dualar"
+msgstr "Bittgebete (Duas)"
+
+#: .\templates\base.html:272 .\templates\offline.html:61
+msgid "İlham, Bilgi, İrfan"
+msgstr "Inspiration, Wissen, Weisheit"
+
+#: .\templates\base.html:286
+msgid "Ev"
+msgstr "Start"
+
+#: .\templates\base.html:403
+msgid "Bilgi"
+msgstr "Information"
+
+#: .\templates\base.html:403
+msgid "Favoriler güncellendi"
+msgstr "Favoriten wurden aktualisiert"
+
+#: .\templates\base.html:417
+msgid "Yer İşareti"
+msgstr "Lesezeichen"
+
+#: .\templates\base.html:417
+msgid "Kaldığınız yer kaydedildi"
+msgstr "Ihre Position wurde gespeichert"
+
+#: .\templates\base.html:435
+msgid "Vakit Geldi"
+msgstr "Gebetszeit"
+
+#: .\templates\base.html:435
+msgid "vakti girdi."
+msgstr "Zeit hat begonnen."
+
+#: .\templates\base.html:492
+msgid "Vaktine Kalan"
+msgstr "Verbleibende Zeit"
+
+#: .\templates\base.html:525 .\templates\base.html:529
+#: .\templates\base.html:561 .\templates\base.html:575
+#: .\templates\base.html:609 .\templates\base.html:629
+#: .\templates\base.html:634 .\templates\base.html:639
+#: .\templates\base.html:644 .\templates\base.html:663
+msgid "Başarılı"
+msgstr "Erfolgreich"
+
+#: .\templates\base.html:525
+msgid "arası sayfalar okundu olarak işaretlendi."
+msgstr "Seiten dazwischen wurden als gelesen markiert."
+
+#: .\templates\base.html:529 .\templates\base.html:634
+msgid "sayfa okundu olarak işaretlendi."
+msgstr "Seite(n) als gelesen markiert."
+
+#: .\templates\base.html:561
+msgid "Hadis okunanlara eklendi."
+msgstr "Hadith wurde zur Leseliste hinzugefügt."
+
+#: .\templates\base.html:575
+msgid "Bab okunanlara eklendi."
+msgstr "Abschnitt (Bab) wurde zur Leseliste hinzugefügt."
+
+#: .\templates\base.html:609
+msgid "Dua okunanlara eklendi."
+msgstr "Bittgebet wurde zur Leseliste hinzugefügt."
+
+#: .\templates\base.html:629
+msgid "bab okundu olarak işaretlendi."
+msgstr "Abschnitt(e) als gelesen markiert."
+
+#: .\templates\base.html:639
+msgid "hadis okundu olarak işaretlendi."
+msgstr "Hadith(e) als gelesen markiert."
+
+#: .\templates\base.html:644
+msgid "dua okundu olarak işaretlendi."
+msgstr "Bittgebet(e) als gelesen markiert."
+
+#: .\templates\base.html:651
+msgid "Tüm okuma geçmişi silinecek. Emin misiniz?"
+msgstr "Der gesamte Lese-Verlauf wird gelöscht. Sind Sie sicher?"
+
+#: .\templates\base.html:663
+msgid "Okuma geçmişi sıfırlandı."
+msgstr "Lese-Verlauf wurde zurückgesetzt."
+
+#: .\templates\base.html:666
+msgid "Bir hata oluştu."
+msgstr "Ein Fehler ist aufgetreten."
+
+#: .\templates\base.html:670
+msgid "Bağlantı hatası."
+msgstr "Verbindungsfehler."
+
+#: .\templates\base.html:710
+msgid "Vakti"
+msgstr "-Zeit"
+
+#: .\templates\base.html:711
+msgid "vakti girdi. Hayırlı ibadetler."
+msgstr "Zeit hat begonnen. Gesegnete Anbetung."
+
+#: .\templates\base.html:712 .\templates\base.html:719
+msgid "Aç"
+msgstr "Öffnen"
+
+#: .\templates\base.html:713 .\templates\base.html:720
+#: .\templates\giris\ndx.html:262
+msgid "Kapat"
+msgstr "Schließen"
+
+#: .\templates\base.html:717
+#, python-format
+msgid "%%(prayer)s Vakti"
+msgstr "%%(prayer)s Zeit"
+
+#: .\templates\base.html:718
+#, python-format
+msgid "%%(prayer)s vakti girdi. Hayırlı ibadetler."
+msgstr "Die Zeit für %%(prayer)s hat begonnen. Gesegnete Anbetung."
+
+#: .\templates\base.html:820 .\templates\base.html:826
+msgid "Bildirim"
+msgstr "Benachrichtigung"
+
+#: .\templates\base.html:820
+msgid "Bildirim izni verilemedi"
+msgstr "Benachrichtigungserlaubnis verweigert"
+
+#: .\templates\base.html:826
+msgid "Bildirimler aktif"
+msgstr "Benachrichtigungen aktiv"
+
+#: .\templates\cevsen\ndx.html:16
+msgid "Bab Seç"
+msgstr "Abschnitt wählen"
+
+#: .\templates\cevsen\ndx.html:20 .\templates\cevsen\ndx.html:28
+#: .\templates\cevsen\ndx.html:50 .\templates\cevsen\ndx.html:144
+msgid "BAĞIŞLAMA DUASI"
+msgstr "VERGEBUNGSGEBET"
+
+#: .\templates\cevsen\ndx.html:24
+msgid "Aralık Seç"
+msgstr "Bereich wählen"
+
+#: .\templates\cevsen\ndx.html:38 .\templates\cevsen\ndx.html:42
+#: .\templates\dua\ndx.html:27 .\templates\dua\ndx.html:31
+#: .\templates\kuran\ndx.html:73
+msgid "Geri"
+msgstr "Zurück"
+
+#: .\templates\cevsen\ndx.html:52 .\templates\cevsen\ndx.html:54
+#: .\templates\cevsen\ndx.html:146
+msgid "BAB"
+msgstr "ABSCHNITT (BAB)"
+
+#: .\templates\cevsen\ndx.html:62 .\templates\cevsen\ndx.html:66
+#: .\templates\dua\ndx.html:45 .\templates\dua\ndx.html:49
+#: .\templates\kuran\ndx.html:85
+msgid "İleri"
+msgstr "Weiter"
+
+#: .\templates\cevsen\ndx.html:79 .\templates\dua\ndx.html:62
+#: .\templates\hadis\ndx.html:57
+msgid "Tamamı"
+msgstr "Alle"
+
+#: .\templates\cevsen\ndx.html:84 .\templates\dua\ndx.html:67
+#: .\templates\hadis\ndx.html:62
+msgid "Okunanlar"
+msgstr "Gelesene"
+
+#: .\templates\cevsen\ndx.html:89 .\templates\dua\ndx.html:72
+#: .\templates\hadis\ndx.html:67 .\templates\kuran\tag.html:46
+msgid "Favoriler"
+msgstr "Favoriten"
+
+#: .\templates\core\ndx.html:9
+msgid "Ezan ve Bildirim Ayarları"
+msgstr "Athan und Benachrichtigungs-Einstellungen"
+
+#: .\templates\core\ndx.html:10
+msgid "Vakit geldiğinde veya öncesinde çalacak sesleri seçin."
+msgstr "Wählen Sie Töne, die zur Gebetszeit veya davor abgespielt werden."
+
+#: .\templates\core\ndx.html:15
+msgid "Ana Sayfaya Dön"
+msgstr "Zurück zur Startseite"
+
+#: .\templates\core\ndx.html:19
+msgid "Hepsini Sustur"
+msgstr "Alle stummschalten"
+
+#: .\templates\core\ndx.html:39
+msgid "Tam Vaktinde"
+msgstr "Pünktlich zur Zeit"
+
+#: .\templates\core\ndx.html:44
+msgid "Sabah ezanı"
+msgstr "Fajr Athan"
+
+#: .\templates\core\ndx.html:45 .\templates\core\ndx.html:83
+msgid "Kuş Sesleri"
+msgstr "Vogelgezwitscher"
+
+#: .\templates\core\ndx.html:46 .\templates\core\ndx.html:84
+msgid "Klasik"
+msgstr "Klassisch"
+
+#: .\templates\core\ndx.html:47
+msgid "Ezan 1"
+msgstr "Athan 1"
+
+#: .\templates\core\ndx.html:48
+msgid "Ezan 2"
+msgstr "Athan 2"
+
+#: .\templates\core\ndx.html:49
+msgid "Ezan 3"
+msgstr "Athan 3"
+
+#: .\templates\core\ndx.html:50
+msgid "Ezan 4"
+msgstr "Athan 4"
+
+#: .\templates\core\ndx.html:51
+msgid "Ezan 5"
+msgstr "Athan 5"
+
+#: .\templates\core\ndx.html:72
+msgid "Vakit Öncesi"
+msgstr "Vor der Gebetszeit"
+
+#: .\templates\core\ndx.html:74 .\templates\core\ndx.html:75
+#: .\templates\core\ndx.html:76
+msgid "dk"
+msgstr "Min."
+
+#: .\templates\core\ndx.html:82
+msgid "Kısa Uyarı"
+msgstr "Kurzer Alarm"
+
+#: .\templates\core\ndx.html:131
+#, python-format
+msgid "%(p_id)s için %(k_key)s güncellendi: %(v_value)s"
+msgstr "%(k_key)s für %(p_id)s aktualisiert: %(v_value)s"
+
+#: .\templates\core\ndx.html:135
+msgid "Güncelleme hatası:"
+msgstr "Aktualisierungsfehler:"
+
+#: .\templates\core\ndx.html:146
+msgid "Ses dosyası seçilemedi!"
+msgstr "Audiodatei konnte nicht ausgewählt werden!"
+
+#: .\templates\core\ndx.html:153
+msgid "Oynatılıyor:"
+msgstr "Wird abgespielt:"
+
+#: .\templates\core\ndx.html:157
+msgid "Ses engellendi."
+msgstr "Audio blockiert."
+
+#: .\templates\core\ndx.html:158
+msgid "Sesin çalması için sayfada bir yere tıklayın."
+msgstr "Klicken Sie irgendwo auf die Seite, um den Ton abzuspielen."
+
+#: .\templates\dua\ndx.html:16
+msgid "Dua Seç"
+msgstr "Dua auswählen"
+
+#: .\templates\dua\ndx.html:38
+msgid "DUA"
+msgstr "DUA"
+
+#: .\templates\dua\ndx.html:147
+msgid "Tercüme"
+msgstr "Übersetzung"
+
+#: .\templates\dua\ndx.html:169
+msgid "Gösterilecek dua bulunamadı."
+msgstr "Kein Bittgebet zum Anzeigen gefunden."
+
+#: .\templates\feedback\confirm.html:17
+msgid "Mesajınız Onaylandı"
+msgstr "Nachricht bestätigt"
+
+#: .\templates\feedback\confirm.html:21
+msgid ""
+"\n"
+"                        Teşekkür ederiz! E-posta adresiniz doğrulandı.\n"
+"                        Geri bildiriminiz ekibimiz tarafından "
+"incelenecektir.\n"
+"                        "
+msgstr ""
+"\n"
+"                        Vielen Dank! Ihre E-Mail-Adresse wurde bestätigt.\n"
+"                        Ihr Feedback wird von unserem Team geprüft.\n"
+"                        "
+
+#: .\templates\feedback\confirm.html:30
+msgid "DEVAM ET"
+msgstr "FORTFAHREN"
+
+#: .\templates\feedback\ndx.html:13
+msgid "Geri Bildirim"
+msgstr "Feedback"
+
+#: .\templates\feedback\ndx.html:15
+msgid ""
+"Mubelli.com'u geliştirmemize yardımcı olun. Karşılaştığınız hataları veya "
+"yeni özellik önerilerinizi bizimle paylaşabilirsiniz."
+msgstr ""
+"Helfen Sie uns, Mubelli.com zu verbessern. Sie können Fehler melden oder "
+"neue Funktionsvorschläge mit uns teilen."
+
+#: .\templates\feedback\ndx.html:20
+msgid "Bize Ulaşın"
+msgstr "Kontakt"
+
+#: .\templates\feedback\ndx.html:21
+msgid ""
+"Tüm mesajlarınız dikkatle incelenmekte ve sistemimizi geliştirmek için "
+"değerlendirilmektedir."
+msgstr ""
+"Alle Ihre Nachrichten werden sorgfältig geprüft, um unser System zu "
+"verbessern."
+
+#: .\templates\feedback\ndx.html:46
+msgid "Konu Başlığı"
+msgstr "Betreff"
+
+#: .\templates\feedback\ndx.html:62
+msgid "E-Posta Adresiniz"
+msgstr "Ihre E-Mail-Adresse"
+
+#: .\templates\feedback\ndx.html:71
+msgid "* Sadece size cevap verebilmemiz için gereklidir."
+msgstr "* Wird nur benötigt, um Ihnen antworten zu können."
+
+#: .\templates\feedback\ndx.html:81
+msgid "Mesajınız"
+msgstr "Ihre Nachricht"
+
+#: .\templates\feedback\ndx.html:95
+msgid "GÖNDER"
+msgstr "SENDEN"
+
+#: .\templates\feedback\ndx.html:105
+msgid ""
+"Gönderilen tüm veriler <span class='text-emerald-600 underline cursor-"
+"pointer'>Gizlilik Politikası</span> çerçevesinde saklanır."
+msgstr ""
+"Alle übermittelten Daten werden im Rahmen der <span class='text-emerald-600 "
+"underline cursor-pointer'>Datenschutzerklärung</span> gespeichert."
+
+#: .\templates\feedback\thanks.html:15
+msgid "Mesajınız Alındı!"
+msgstr "Nachricht erhalten!"
+
+#: .\templates\feedback\thanks.html:17
+msgid ""
+"Geri bildiriminiz bizim için çok değerli. Ekibimiz mesajınızı inceleyecek ve "
+"gerekirse sizinle iletişime geçecektir."
+msgstr ""
+"Ihr Feedback ist uns sehr wichtig. Unser Team wird Ihre Nachricht prüfen und "
+"sich bei Bedarf mit Ihnen in Verbindung setzen."
+
+#: .\templates\feedback\thanks.html:26
+msgid "KALDIĞINIZ YERDEN DEVAM EDİN"
+msgstr "DAITERMACHEN, WO SIE AUFGEHÖRT HABEN"
+
+#: .\templates\feedback\thanks.html:32
+msgid "ANASAYFAYA DÖN"
+msgstr "ZUR STARTSEITE"
+
+#: .\templates\giris\ndx.html:14
+msgid "Namaz Vakitleri"
+msgstr "Gebetszeiten"
+
+#: .\templates\giris\ndx.html:18
+msgid "Kaynak:"
+msgstr "Quelle:"
+
+#: .\templates\giris\ndx.html:23
+msgid "Yükleniyor..."
+msgstr "Lädt..."
+
+#: .\templates\giris\ndx.html:29
+msgid "Ülke Seçiniz"
+msgstr "Land auswählen"
+
+#: .\templates\giris\ndx.html:38
+msgid "Şehir Seçiniz"
+msgstr "Stadt auswählen"
+
+#: .\templates\giris\ndx.html:52
+msgid "Konumumu Bul"
+msgstr "Meinen Standort finden"
+
+#: .\templates\giris\ndx.html:55
+msgid "Geçmişi Temizle"
+msgstr "Verlauf löschen"
+
+#: .\templates\giris\ndx.html:58
+msgid "Ezan Ayarları"
+msgstr "Athan-Einstellungen"
+
+#: .\templates\giris\ndx.html:74
+msgid "Cuma"
+msgstr "Dschumu'ah (Freitag)"
+
+#: .\templates\giris\ndx.html:82
+msgid "Vakit bilgisi yüklenemedi."
+msgstr "Zeitinformationen konnten nicht geladen werden."
+
+#: .\templates\giris\ndx.html:105
+msgid "Henüz kaydedilmiş şehir yok."
+msgstr "Noch keine Stadt gespeichert."
+
+#: .\templates\giris\ndx.html:120
+msgid "Hızlı Yayın"
+msgstr "Schnellübertragung"
+
+#: .\templates\giris\ndx.html:121
+msgid "Görsel modunu seçin ve yayını başlatın"
+msgstr "Bildmodus wählen und Übertragung starten"
+
+#: .\templates\giris\ndx.html:125
+msgid "Kendi Kütüphanemi Kullan"
+msgstr "Eigene Bibliothek verwenden"
+
+#: .\templates\giris\ndx.html:134
+msgid "YAYINI BAŞLAT"
+msgstr "ÜBERTRAGUNG STARTEN"
+
+#: .\templates\giris\ndx.html:138
+msgid "GÖRSEL VE EKRAN AYARLARI"
+msgstr "BILD- UND BILDSCHIRMEINSTELLUNGEN"
+
+#: .\templates\giris\ndx.html:155 .\templates\giris\ndx.html:165
+#: .\templates\giris\ndx.html:175
+msgid "İçerik yükleniyor..."
+msgstr "Inhalt wird geladen..."
+
+#: .\templates\giris\ndx.html:189
+msgid "Son okunan"
+msgstr "Zuletzt gelesen"
+
+#: .\templates\giris\ndx.html:193
+msgid "Sayfa:"
+msgstr "Seite:"
+
+#: .\templates\giris\ndx.html:194 .\templates\giris\ndx.html:199
+#: .\templates\giris\ndx.html:204
+msgid "Git →"
+msgstr "Gehe zu →"
+
+#: .\templates\giris\ndx.html:198
+msgid "No:"
+msgstr "Nr.:"
+
+#: .\templates\giris\ndx.html:216
+msgid "Favorilerim"
+msgstr "Meine Favoriten"
+
+#: .\templates\giris\ndx.html:228
+msgid "Henüz favori eklemediniz."
+msgstr "Sie haben noch keine Favoriten hinzugefügt."
+
+#: .\templates\giris\ndx.html:338
+msgid "Kaydedilmiş tüm şehirleriniz silinecek. Emin misiniz?"
+msgstr "Alle gespeicherten Städte werden gelöscht. Sind Sie sicher?"
+
+#: .\templates\giris\ndx.html:364 .\templates\slide\ndx.html:272
+msgid "Lütfen açılır pencerelere (Popup) izin verin."
+msgstr "Bitte erlauben Sie Popups."
+
+#: .\templates\hadis\ndx.html:19
+msgid "Hadislerde ara..."
+msgstr "In Hadithen suchen..."
+
+#: .\templates\hadis\ndx.html:26
+msgid "Tüm Kaynaklar"
+msgstr "Alle Quellen"
+
+#: .\templates\hadis\ndx.html:43
+msgid "Tümü"
+msgstr "Alle"
+
+#: .\templates\hadis\ndx.html:155
+msgid "RAVİ:"
+msgstr "ÜBERLIEFERER:"
+
+#: .\templates\hadis\ndx.html:166
+msgid "Aradığınız kriterlere uygun hadis bulunamadı."
+msgstr "Kein Hadith gefunden, der Ihren Kriterien entspricht."
+
+#: .\templates\hadis\ndx.html:175
+msgid "Önceki Sayfa"
+msgstr "Vorherige Seite"
+
+#: .\templates\hadis\ndx.html:183
+msgid "Sonraki Sayfa"
+msgstr "Nächste Seite"
+
+#: .\templates\hadis\ndx.html:210
+msgid "Tercih Kaydedildi"
+msgstr "Einstellung gespeichert"
+
+#: .\templates\hadis\ndx.html:210
+msgid "Görünüm ayarlarınız güncellendi."
+msgstr "Ihre Ansichtseinstellungen wurden aktualisiert."
+
+#: .\templates\kuran\ndx.html:61
+msgid "GİT"
+msgstr "GEHE ZU"
+
+#: .\templates\kuran\ndx.html:79
+msgid "SAYFA"
+msgstr "SEITE"
+
+#: .\templates\kuran\ndx.html:111 .\templates\kuran\tag.html:69
+msgid "Ayet"
+msgstr "Vers (Ayah)"
+
+#: .\templates\kuran\ndx.html:141
+msgid "Mealler ve Açıklamalar"
+msgstr "Übersetzungen und Erläuterungen"
+
+#: .\templates\kuran\tag.html:18
+msgid "Ayetlerde veya meallerde ara..."
+msgstr "In Versen oder Übersetzungen suchen..."
+
+#: .\templates\kuran\tag.html:25
+msgid "Mealde Ara"
+msgstr "In Übersetzung suchen"
+
+#: .\templates\kuran\tag.html:26
+msgid "Arapçada Ara"
+msgstr "Im Arabischen suchen"
+
+#: .\templates\kuran\tag.html:32
+msgid "Ara"
+msgstr "Suchen"
+
+#: .\templates\kuran\tag.html:41
+msgid "Kuran'a Dön"
+msgstr "Zum Koran zurück"
+
+#: .\templates\kuran\tag.html:57
+msgid "Favori Ayetler"
+msgstr "Lieblingsverse"
+
+#: .\templates\kuran\tag.html:62
+msgid "Arama Sonucu"
+msgstr "Suchergebnis"
+
+#: .\templates\kuran\tag.html:65
+msgid "Etiket Arşivi"
+msgstr "Tag-Archiv"
+
+#: .\templates\kuran\tag.html:130
+msgid "Meal seçilmedi veya bulunamadı."
+msgstr "Keine Übersetzung ausgewählt oder gefunden."
+
+#: .\templates\kuran\tag.html:152
+msgid "Sayfaya Git"
+msgstr "Gehe zur Seite"
+
+#: .\templates\kuran\tag.html:161
+msgid "Henüz favori ayet eklemediniz."
+msgstr "Sie haben noch keine Lieblingsverse hinzugefügt."
+
+#: .\templates\kuran\tag.html:162
+msgid ""
+"Kuran sayfasında ayetlerin üzerindeki yıldız ikonuna tıklayarak favorilere "
+"ekleyebilirsiniz."
+msgstr ""
+"Klicken Sie auf das Sternsymbol über den Versen auf der Koranseite, um sie "
+"zu Ihren Favoriten hinzuzufügen."
+
+#: .\templates\kuran\tag.html:165
+msgid "Aramanızla eşleşen ayet bulunamadı."
+msgstr "Kein Vers gefunden, der Ihrer Suche entspricht."
+
+#: .\templates\kuran\tag.html:168
+msgid "Bu etikete ait ayet bulunamadı."
+msgstr "Kein Vers zu diesem Tag gefunden."
+
+#: .\templates\offline.html:9
+msgid "Çevrimdışı"
+msgstr "Offline"
+
+#: .\templates\offline.html:30
+msgid "Çevrimdışısınız"
+msgstr "Sie sind offline"
+
+#: .\templates\offline.html:35
+msgid ""
+"İnternet bağlantınız yok gibi görünüyor. Lütfen bağlantınızı kontrol edip "
+"tekrar deneyin."
+msgstr ""
+"Es scheint keine Internetverbindung zu bestehen. Bitte prüfen Sie Ihre "
+"Verbindung und versuchen Sie es erneut."
+
+#: .\templates\offline.html:44
+msgid ""
+"Rabbimiz! Bize dünyada da iyilik ver, ahirette de iyilik ver ve bizi ateş "
+"azabından koru."
+msgstr ""
+"Unser Herr! Gib uns Gutes in dieser Welt und Gutes im Jenseits und bewahre "
+"uns vor der Strafe des Feuers."
+
+#: .\templates\offline.html:47
+msgid "Bakara"
+msgstr "Al-Baqarah"
+
+#: .\templates\offline.html:55
+msgid "Tekrar Dene"
+msgstr "Erneut versuchen"
+
+#: .\templates\orj\slider2.html:94
+msgid "Bölümleri Göster/Gizle"
+msgstr "Bereiche ein-/ausblenden"
+
+#: .\templates\orj\slider2.html:95
+msgid "Saat"
+msgstr "Uhrzeit"
+
+#: .\templates\orj\slider2.html:96
+msgid "İçerik"
+msgstr "Inhalt"
+
+#: .\templates\orj\slider2.html:97
+msgid "Vakitler"
+msgstr "Gebetszeiten"
+
+#: .\templates\orj\slider2.html:101
+msgid "Tam Ekran"
+msgstr "Vollbild"
+
+#: .\templates\slide\fullscreen.html:68
+msgid "GÜNÜN MESAJI"
+msgstr "BOTSCHAFT DES TAGES"
+
+#: .\templates\slide\fullscreen.html:71
+msgid "İçerik Yükleniyor..."
+msgstr "Inhalt wird geladen..."
+
+#: .\templates\slide\fullscreen.html:91
+msgid "Ekran Kilidi"
+msgstr "Bildschirmsperre"
+
+#: .\templates\slide\fullscreen.html:117
+msgid "Konu başlığı arayın..."
+msgstr "Themenüberschrift suchen..."
+
+#: .\templates\slide\fullscreen.html:118
+msgid "Ekran açık kalacak"
+msgstr "Bildschirm bleibt an"
+
+#: .\templates\slide\fullscreen.html:119
+msgid "Ekran kapanabilir"
+msgstr "Bildschirm kann sich ausschalten"
+
+#: .\templates\slide\fullscreen.html:120
+msgid "Desteklenmiyor"
+msgstr "Nicht unterstützt"
+
+#: .\templates\slide\fullscreen.html:121
+msgid "Hep Açık"
+msgstr "Immer an"
+
+#: .\templates\slide\fullscreen.html:122
+msgid "Kapalı"
+msgstr "Aus"
+
+#: .\templates\slide\fullscreen.html:123
+msgid "Ses açık"
+msgstr "Ton an"
+
+#: .\templates\slide\fullscreen.html:124
+msgid "Sesi kapat"
+msgstr "Ton ausschalten"
+
+#: .\templates\slide\ndx.html:18
+msgid "Görsel Havuzu"
+msgstr "Bilderpool"
+
+#: .\templates\slide\ndx.html:22
+msgid "Yayınlanacak Kaynak"
+msgstr "Quelle für die Übertragung"
+
+#: .\templates\slide\ndx.html:24
+msgid "Kendi Kütüphanem"
+msgstr "Eigene Bibliothek"
+
+#: .\templates\slide\ndx.html:25
+msgid "Sistem Temaları"
+msgstr "System-Themes"
+
+#: .\templates\slide\ndx.html:43
+msgid "Dosya Seç veya Sürükle"
+msgstr "Datei wählen oder hierher ziehen"
+
+#: .\templates\slide\ndx.html:44
+msgid "Sunucuya yüklenmez."
+msgstr "Wird nicht auf den Server hochgeladen."
+
+#: .\templates\slide\ndx.html:48
+msgid "Dosya Hazır"
+msgstr "Datei bereit"
+
+#: .\templates\slide\ndx.html:55
+msgid "Kütüphaneye Ekle"
+msgstr "Zur Bibliothek hinzufügen"
+
+#: .\templates\slide\ndx.html:62
+msgid "Kütüphanem"
+msgstr "Meine Bibliothek"
+
+#: .\templates\slide\ndx.html:72
+msgid "Ekran Özelleştirme"
+msgstr "Bildschirmanpassung"
+
+#: .\templates\slide\ndx.html:77
+msgid "Yazı Font Büyüklüğü"
+msgstr "Schriftgröße"
+
+#: .\templates\slide\ndx.html:85
+msgid "Dijital Saat"
+msgstr "Digitale Uhr"
+
+#: .\templates\slide\ndx.html:89
+msgid "İçerik (Ayet/Hadis)"
+msgstr "Inhalt (Vers/Hadith)"
+
+#: .\templates\slide\ndx.html:102
+msgid "Yayına Hazır mısın?"
+msgstr "Bereit für die Übertragung?"
+
+#: .\templates\slide\ndx.html:103
+msgid "Ayarlarını yaptın, şimdi cihazını bir bilgilendirme ekranına dönüştür."
+msgstr ""
+"Einstellungen vorgenommen. Verwandle dein Gerät jetzt in einen "
+"Informationsbildschirm."
+
+#: .\templates\slide\ndx.html:107
+msgid "EKRANI KAPLA"
+msgstr "VOLLBILD AKTIVIEREN"
+
+#: .\templates\slide\ndx.html:112
+msgid "Sistem Aktif"
+msgstr "System aktiv"
+
+#: .\templates\slide\ndx.html:170
+msgid "Lütfen bir resim seçin"
+msgstr "Bitte wählen Sie ein Bild aus"
+
+#: .\templates\slide\ndx.html:225
+msgid "Görsel"
+msgstr "Bild"
+
+#: .\templates\slide\ndx.html:231
+msgid "Havuz Henüz Boş"
+msgstr "Pool ist noch leer"
+
+#~ msgid "Gönderilen tüm veriler <span class="
+#~ msgstr "Alle gesendeten Daten <span class="

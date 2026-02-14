@@ -1,0 +1,390 @@
+{% load i18n %}{% load static %}
+<!DOCTYPE html>
+<html lang="{{ request.LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mubelli Live View</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #000; font-family: ui-sans-serif, system-ui, sans-serif; }
+        #bgSlider { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; transition: background-image 1.5s ease-in-out; z-index: 1; }
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at center, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.6) 100%); z-index: 2; }
+        .content-layer { position: relative; z-index: 10; height: 100vh; display: flex; flex-direction: column; justify-content: space-between; color: white; }
+        
+        .glass-box { 
+            background: rgba(0, 0, 0, 0.5); 
+            backdrop-filter: blur(15px); 
+            border: 1px solid rgba(255,255,255,0.1);
+            margin-left: auto; 
+            margin-right: auto;
+            width: 85%; /* Genişliği biraz daraltmak daha estetik durabilir */
+            max-height: 120px; /* Maksimum yükseklik sınırı koyuyoruz */
+        }
+
+        .vakit-aktif { 
+            transform: scale(1.2) !important; /* Biraz daha makul bir büyüme */
+            background: rgba(16, 185, 129, 0.4) !important; 
+            border: 2px solid #10b981 !important; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5); 
+            z-index: 50;
+        }
+
+        .fs-control { position: fixed; bottom: 20px; right: 30px; z-index: 999; }
+
+        @keyframes wave {
+            0%, 100% {
+                transform: rotate(0deg) translateY(0);
+            }
+            25% {
+                transform: rotate(-10deg) translateY(-5px);
+            }
+            75% {
+                transform: rotate(10deg) translateY(-5px);
+            }
+        }        
+    </style>
+</head>
+<body>
+
+<div id="bgSlider"></div>
+<div class="overlay"></div>
+
+<div class="content-layer p-10">
+    <div class="flex justify-between items-start">
+        <div class="font-bold text-2xl text-white-700">
+            <i class="fa-solid fa-bullhorn mr-2" style="animation: wave 2s ease-in-out infinite; color:#f59e0b"></i>Mübelli.com
+        </div>        
+        <div class="text-right">
+            <div id="digitalClock" class="text-6xl leading-none">--:--</div>
+            <div id="currentDate" class="text-2xl opacity-80 uppercase tracking-widest mt-2"></div>
+        </div>
+    </div>
+
+    <div id="section-content" class="max-w-3xl mx-auto text-center transition-all duration-1000">
+        <div class="py-4">
+            <span id="label" class="text-emerald-400 uppercase tracking-[0.5em] text-sm font-bold">
+                {% if display_contents %}{{ display_contents.0.label }}{% else %}{% trans "GÜNÜN MESAJI" %}{% endif %}
+            </span>
+            <p id="mainText" class="mt-8 text-5xl md:text-6xl leading-tight font-serif italic drop-shadow-2xl">
+                {% if display_contents %}"{{ display_contents.0.metin }}"{% else %}{% trans "İçerik Yükleniyor..." %}{% endif %}
+            </p>
+            <p id="source" class="mt-6 text-2xl opacity-60">
+                — {% if display_contents %}{{ display_contents.0.kaynak }}{% endif %}
+            </p>
+        </div>
+    </div>
+
+    <div id="section-times" class="glass-box px-6 py-1 grid grid-cols-6 gap-2 text-center items-center rounded-2xl mb-2">
+        {% for vakit in namaz_vakitleri %}
+        <div id="vakit-{{ vakit.key }}" class="flex flex-col transition-all duration-700 py-1 rounded-2xl border border-transparent">
+            <span class="text-[10px] uppercase opacity-60 font-bold tracking-widest">{{ vakit.ad }}</span>
+            <span class="text-xl font-black">{{ vakit.saat }}</span>
+            <div id="countdown-{{ vakit.key }}" class="text-[15px] font-mono text-emerald-400 mt-1 hidden font-bold animate-pulse">00:00:00</div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="fs-control flex flex-col gap-2 mb-4 mr-[-10px]"> 
+    <div id="wakeLockInd" class="w-9 h-9 rounded-full bg-yellow-500/20 text-yellow-500 flex items-center justify-center border border-yellow-500/50 cursor-pointer text-sm" onclick="toggleWakeLock()" title="{% trans "Ekran Kilidi" %}">
+        <i class="fas fa-moon"></i>
+    </div>
+
+    <div id="audioInd" class="w-9 h-9 rounded-full bg-red-500/20 text-red-500 flex items-center justify-center border border-red-500/50 cursor-pointer text-sm">
+        <i class="fas fa-volume-mute"></i>
+    </div>
+
+    <button onclick="document.documentElement.requestFullscreen()" class="w-9 h-9 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white/20 border border-white/20 backdrop-blur-md text-sm">
+        <i class="fas fa-expand"></i>
+    </button>
+</div>
+
+<script>
+    let images = [];
+    let currentIdx = 0;
+    let playedSounds = new Set();
+    let audioUnlocked = false;
+
+    // Screen Wake Lock API
+    let wakeLock = null;
+    let wakeLockEnabled = true;
+
+    const activeLang = "{{ request.LANGUAGE_CODE }}";
+
+    const translations = {
+        searchPlaceholder: "{% trans 'Konu başlığı arayın...' %}",
+        wakeLockActive: "{% trans 'Ekran açık kalacak' %}",
+        wakeLockInactive: "{% trans 'Ekran kapanabilir' %}",
+        unsupported: "{% trans 'Desteklenmiyor' %}",
+        clickToDisable: "{% trans 'Hep Açık' %}",
+        clickToEnable: "{% trans 'Kapalı' %}",
+        soundControlOn: "{% trans 'Ses açık' %}",
+        soundControlOff: "{% trans 'Sesi kapat' %}"
+    };
+
+    async function requestWakeLock() {
+        if (!('wakeLock' in navigator)) {
+            console.log('Wake Lock API desteklenmiyor');
+            updateWakeLockIndicator(false, 'unsupported');
+            return;
+        }
+
+        try {
+            wakeLock = await navigator.wakeLock.request('screen');
+            console.log('Wake Lock aktif - ekran kapanmayacak');
+            updateWakeLockIndicator(true);
+
+            wakeLock.addEventListener('release', () => {
+                console.log('Wake Lock serbest bırakıldı');
+                updateWakeLockIndicator(false);
+            });
+        } catch (err) {
+            console.log('Wake Lock hatası:', err.message);
+            updateWakeLockIndicator(false, 'error');
+        }
+    }
+
+    async function releaseWakeLock() {
+        if (wakeLock !== null) {
+            await wakeLock.release();
+            wakeLock = null;
+        }
+    }
+
+    async function toggleWakeLock() {
+        if (wakeLock !== null) {
+            await releaseWakeLock();
+            wakeLockEnabled = false;
+        } else {
+            wakeLockEnabled = true;
+            await requestWakeLock();
+        }
+    }
+
+    function updateWakeLockIndicator(active, status = '') {
+        const ind = document.getElementById('wakeLockInd');
+        if (!ind) return;
+
+        // Tüm durumlarda ortak olan temel sınıflar (Boyut: w-9 h-9, Metin: text-sm)
+        const baseClass = "w-9 h-9 rounded-full flex items-center justify-center border backdrop-blur-md transition-all duration-300 ";
+
+        if (status === 'unsupported') {
+            // Desteklenmeyen durum (Gri renk)
+            ind.className = baseClass + "bg-gray-500/20 text-gray-500 border-gray-500/50 cursor-not-allowed";
+            ind.innerHTML = '<i class="fas fa-moon-over-sun"></i>';
+            ind.title = translations.wakeLockUnsupported;
+            ind.onclick = null; // Tıklama özelliğini iptal et
+        } else if (active) {
+            // Aktif durum (Yeşil renk)
+            ind.className = baseClass + "bg-emerald-500/20 text-emerald-500 border-emerald-500/50 cursor-pointer shadow-[0_0_10px_rgba(16,185,129,0.2)]";
+            ind.innerHTML = '<i class="fas fa-sun"></i>';
+            ind.title = `${translations.wakeLockActive} (${translations.clickToDisable})`;
+        } else {
+            // Pasif durum (Sarı renk)
+            ind.className = baseClass + "bg-yellow-500/20 text-yellow-500 border-yellow-500/50 cursor-pointer";
+            ind.innerHTML = '<i class="fas fa-moon"></i>';
+            ind.title = `${translations.wakeLockInactive} (${translations.clickToEnable})`;
+        }
+    }
+    // Ses kilidi açıldığında (click event içindeki) kısmı da güncelle:
+    window.addEventListener('click', () => {
+        if (!audioUnlocked) {
+            audioUnlocked = true;
+            const ind = document.getElementById('audioInd');
+            if(ind) {
+                ind.className = "w-9 h-9 rounded-full bg-emerald-500/20 text-emerald-500 flex items-center justify-center border border-emerald-500/50 text-sm";
+                ind.innerHTML = '<i class="fas fa-volume-up"></i>';
+                ind.title = translations.soundControlOff;
+            }
+        }
+    });
+
+    // Sayfa görünürlük değişikliğinde wake lock'u yeniden al
+    document.addEventListener('visibilitychange', async () => {
+        if (document.visibilityState === 'visible' && wakeLockEnabled && wakeLock === null) {
+            await requestWakeLock();
+        }
+    });
+    
+    // 1. URL Parametrelerini Oku (fs, clk, cnt)
+    const urlParams = new URLSearchParams(window.location.search);
+    const fontSize = urlParams.get('fs') || '40';
+    const showClock = urlParams.get('clk') !== 'false'; // 'false' metni gelirse false yap
+    const showContent = urlParams.get('cnt') !== 'false';
+
+    const contents = {{ display_contents|safe|default:"[]" }};
+    let contentIdx = 0;
+
+    // Ayarları Uygula
+    function applyURLSettings() {
+        // Font Büyüklüğü Uygula
+        const mainText = document.getElementById('mainText');
+        if (mainText) {
+            mainText.style.fontSize = fontSize + "px";
+        }
+
+        // Saati Gizle/Göster
+        const clockSection = document.querySelector('.text-right'); // Dijital saat alanı
+        if (clockSection && !showClock) {
+            clockSection.style.display = 'none';
+        }
+
+        // İçeriği (Ayet/Hadis) Gizle/Göster
+        const contentSection = document.getElementById('section-content');
+        if (contentSection && !showContent) {
+            contentSection.style.display = 'none';
+        }
+    }
+
+    async function initSlider() {
+        // 1. Önce Django'dan (Veritabanından) gelen resimler var mı bak
+        const serverImages = {{ db_images|safe|default:"[]" }};
+        
+        if (serverImages.length > 0) {
+            images = serverImages;
+            startRotation();
+            return; // Veritabanından resim gelirse IndexedDB'ye bakma
+        }
+
+        // 2. Eğer veritabanından gelmediyse (t=local ise) IndexedDB'ye bak
+        const request = indexedDB.open("MubelliDB", 1);
+        request.onsuccess = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains("userImages")) { useDefaultImages(); return; }
+            const tx = db.transaction("userImages", "readonly");
+            const store = tx.objectStore("userImages");
+            const getAll = store.getAll();
+            getAll.onsuccess = () => {
+                if (getAll.result.length > 0) {
+                    images = getAll.result.map(item => item.image);
+                    startRotation();
+                } else { useDefaultImages(); }
+            };
+        };
+        request.onerror = () => useDefaultImages();
+    }
+
+    function useDefaultImages() {
+        images = ["https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1920"];
+        startRotation();
+    }
+
+    function startRotation() {
+        if (images.length > 0) {
+            document.getElementById('bgSlider').style.backgroundImage = `url('${images[0]}')`;
+            setInterval(() => {
+                currentIdx = (currentIdx + 1) % images.length;
+                document.getElementById('bgSlider').style.backgroundImage = `url('${images[currentIdx]}')`;
+            }, 15000);
+        }
+    }
+
+    function updateDashboard() {
+        const now = new Date();
+        const currentTime = now.getHours().toString().padStart(2, '0') + ":" + 
+                            now.getMinutes().toString().padStart(2, '0');
+
+        if (document.getElementById('digitalClock')) {
+            document.getElementById('digitalClock').innerText = currentTime;
+        }
+
+        if (document.getElementById('currentDate')) {
+            // 'tr-TR' yerine activeLang değişkenini kullanıyoruz
+            document.getElementById('currentDate').innerText = now.toLocaleDateString(activeLang, { 
+                day: 'numeric', 
+                month: 'long', 
+                weekday: 'long' 
+            });
+        }        
+
+        const vakitler = [
+            {% for v in namaz_vakitleri %}
+            { key: '{{ v.key }}', ad: '{{ v.ad }}', saat: '{{ v.saat }}'.padStart(5, '0') }{% if not forloop.last %},{% endif %}
+            {% endfor %}
+        ];
+        
+        let settings = {};
+        try {
+            let rawData = `{{ prefs.notification_settings|safe|default:"{}" }}`.replace(/True/g, "true").replace(/False/g, "false");
+            settings = JSON.parse(rawData.replace(/'/g, '"')); 
+        } catch (e) { console.log("Settings error"); }
+
+        let curIdx = -1;
+        for (let i = 0; i < vakitler.length; i++) {
+            if (currentTime >= vakitler[i].saat) curIdx = i;
+        }
+        if (curIdx === -1) curIdx = vakitler.length - 1;
+        let nxtIdx = (curIdx + 1) % vakitler.length;
+
+        vakitler.forEach((v, index) => {
+            const el = document.getElementById('vakit-' + v.key);
+            const countEl = document.getElementById('countdown-' + v.key);
+            if (!el) return;
+
+            el.classList.remove('vakit-aktif', 'opacity-100', 'opacity-20');
+            if (countEl) countEl.classList.add('hidden');
+
+            if (index === nxtIdx) {
+                el.classList.add('vakit-aktif', 'opacity-100');
+                if (countEl) {
+                    countEl.classList.remove('hidden');
+                    countEl.innerText = getRemaining(vakitler[nxtIdx].saat);
+                }
+            } else if (index === curIdx) {
+                el.classList.add('opacity-100');
+            } else {
+                el.classList.add('opacity-20');
+            }
+        });
+    }
+
+    function getRemaining(target) {
+        const [h, m] = target.split(':').map(Number);
+        const t = new Date(); t.setHours(h, m, 0, 0);
+        if (t < new Date()) t.setDate(t.getDate() + 1);
+        const diff = t - new Date();
+        const hh = Math.floor(diff / 3600000).toString().padStart(2, '0');
+        const mm = Math.floor((diff % 3600000) / 60000).toString().padStart(2, '0');
+        const ss = Math.floor((diff % 60000) / 1000).toString().padStart(2, '0');
+        return hh + ":" + mm + ":" + ss;
+    }
+
+    function rotateDailyContent() {
+        if (contents.length <= 1 || !showContent) return; // İçerik kapalıysa rotasyon yapma
+        const container = document.getElementById('section-content');
+        if (!container) return;
+
+        container.style.opacity = '0';
+        setTimeout(() => {
+            contentIdx = (contentIdx + 1) % contents.length;
+            const item = contents[contentIdx];
+            
+            const labelEl = container.querySelector('span');
+            const mainTextEl = document.getElementById('mainText');
+            const sourceEl = document.getElementById('source');
+            
+            if(labelEl) labelEl.innerText = item.label;
+            if(mainTextEl) mainTextEl.innerText = '"' + item.metin + '"';
+            if(sourceEl) sourceEl.innerText = "— " + item.kaynak;
+            
+            container.style.opacity = '1';
+        }, 1000);
+    }
+
+    window.onload = () => {
+        applyURLSettings(); // Ayarları yükle
+        initSlider();
+        updateDashboard();
+        setInterval(updateDashboard, 1000);
+        if (contents.length > 1 && showContent) {
+            setInterval(rotateDailyContent, 30000);
+        }
+
+        // Sayfa yüklendiğinde Wake Lock'u aktifleştir
+        requestWakeLock();
+    };
+</script>
+</body>
+</html>

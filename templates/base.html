@@ -1,0 +1,948 @@
+{% load static %}
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="İlham, Bilgi, İrfan - İslami İçerik Platformu">
+
+    {# PWA Meta Etiketleri #}
+    <meta name="theme-color" content="#10b981">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Mübelli">
+    <link rel="manifest" href="{% url 'manifest' %}">
+    <link rel="apple-touch-icon" href="{% static 'icons/icon-180x180.png' %}">
+
+    <title>Mubelli.com</title>
+    <link rel="icon"
+        href="data:image/svg+xml,
+    <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' fill='%23f59e0b'>
+    <!--!Font Awesome Free 6.5.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
+    <path d='M480 32c0-12.9-7.8-24.6-19.8-29.6s-25.7-2.2-34.9 6.9L381.7 53c-48 48-113.1 75-181 75H192 160 64c-35.3 0-64 28.7-64 64v96c0 35.3 28.7 64 64 64l0 128c0 17.7 14.3 32 32 32h64c17.7 0 32-14.3 32-32V352l8.7 0c67.9 0 133 27 181 75l43.6 43.6c9.2 9.2 22.9 11.9 34.9 6.9s19.8-16.6 19.8-29.6V300.4c18.6-8.8 32-32.5 32-60.4s-13.4-51.6-32-60.4V32zm-64 76.7V240 371.3C357.2 317.8 280.5 288 200.7 288H192V192h8.7c79.8 0 156.5-29.8 215.3-83.3z'/></svg>"
+        type="image/svg+xml">
+    <link href="{% static 'dist/output.css' %}" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;600;800&family=Noto+Naskh+Arabic:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* Temel Ayarlar */
+        body {
+            background-color: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Arapça Metinler İçin Standart Font */
+        [dir="rtl"] {
+            font-family: 'Amiri', serif !important;
+            line-height: 1.8;
+            /* Okunabilirlik için ideal boşluk */
+        }
+
+        /* Pastel Renkler (Özel Renk Paleti) */
+        .bg-pastel-green {
+            background-color: #f0fdf4;
+            border: 1px solid #dcfce7;
+        }
+
+        .bg-pastel-blue {
+            background-color: #f0f9ff;
+            border: 1px solid #e0f2fe;
+        }
+
+        .bg-pastel-gold {
+            background-color: #fffbeb;
+            border: 1px solid #fef3c7;
+        }
+
+        /* Dinamik Font Geçişi */
+        .text-dynamic {
+            transition: font-size 0.2s ease, line-height 0.2s ease;
+        }
+
+        /* Mobil Sidebar Yönetimi */
+        @media (max-width: 1024px) {
+            aside.mobile-sidebar {
+                display: none;
+                /* Varsayılan gizli */
+            }
+
+            aside.mobile-sidebar.active {
+                display: block !important;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                z-index: 999;
+                background: white;
+                padding: 20px;
+                overflow-y: auto;
+            }
+        }
+
+        /* Ayet sonu işaretlerinin metin satırını kaydırmaması için */
+        .text-dynamic div.inline-flex {
+            vertical-align: middle;
+            line-height: normal;
+            /* İçindeki ikonların satır yüksekliğini bozmasını engeller */
+            user-select: none;
+        }
+
+        /* Favori yıldızı için hafif bir parlama efekti */
+        .text-amber-500 {
+            filter: drop-shadow(0 0 2px rgba(245, 158, 11, 0.4));
+        }
+
+        /* Slider Fade Efekti */
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        aside {
+            transition: transform 0.3s ease-in-out;
+        }
+
+        @media (max-width: 1023px) {
+            aside {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                /* Başlangıçta ekranın sağında gizli */
+                height: 100vh;
+                width: 85%;
+                max-width: 320px;
+                z-index: 50;
+                background: white;
+                box-shadow: -10px 0 15px -3px rgba(0, 0, 0, 0.1);
+                overflow-y: auto;
+                padding: 1.25rem;
+            }
+
+            aside.active {
+                right: 0;
+                /* Tıklanınca ekrana gelir */
+            }
+        }
+
+        .shake-icon {
+            animation: shake 2s ease-in-out infinite;
+        }
+
+
+        @keyframes pulse { 
+            0%, 100% { transform: scale(1);}
+            50% { transform: scale(1.2);}
+        }
+
+        /* Kullanım: animation: pulse 2s ease-in-out infinite; */
+
+        @keyframes rockStop {
+            0% {transform: rotate(0deg);}
+            25% {transform: rotate(-20deg);}
+            50% {transform: rotate(20deg);}
+            75% {transform: rotate(-10deg);}
+            85% {transform: rotate(10deg);}
+            100% {transform: rotate(0deg);}
+        }
+
+        /* Kullanım: animation: rockStop 2s ease-in-out 3; (3 kez tekrar) */
+
+        @keyframes wiggleGlow {
+            0%, 100% {
+                transform: rotate(0deg);
+                filter: drop-shadow(0 0 5px currentColor);
+            }
+            33% {
+                transform: rotate(-8deg);
+                filter: drop-shadow(0 0 15px currentColor);
+            }
+            66% {
+                transform: rotate(8deg);
+                filter: drop-shadow(0 0 15px currentColor);
+            }
+        }
+
+        /* Kullanım: animation: wiggleGlow 3s ease-in-out infinite; */
+
+
+        @keyframes wave {
+            0%, 100% {
+                transform: rotate(0deg) translateY(0);
+            }
+            25% {
+                transform: rotate(-10deg) translateY(-5px);
+            }
+            75% {
+                transform: rotate(10deg) translateY(-5px);
+            }
+        }
+
+        /* Kullanım: animation: wave 2s ease-in-out infinite; */
+
+        @keyframes attentionSeeker {
+            0%,100% {
+                transform: scale(1) rotate(0deg);
+            }
+            10%, 30%, 50%, 70%,90% {
+                transform: scale(1.1) rotate(-5deg);
+            }
+            20%, 40%, 60%, 80% {
+                transform: scale(1.1) rotate(5deg);
+            }
+        }
+
+        /* Kullanım: animation: attentionSeeker 2s ease-in-out infinite; */
+    </style>
+</head>
+
+<body class="antialiased text-slate-900">
+    <nav class="bg-white shadow-sm border-b sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="{% url 'giris:ndx' %}">
+                <div class="font-bold text-xl text-slate-700">
+                    <i class="fa-solid fa-bullhorn mr-2" style="animation: wave 2s ease-in-out infinite; color:#f59e0b"></i>Mübelli
+                </div>
+            </a>
+
+            <div class="hidden md:flex space-x-6 text-slate-600 font-medium">
+                <a href="{% url 'giris:ndx' %}" class="hover:text-emerald-600">
+                    <i class="fas fa-home mr-2"></i>{% trans "Home" %}
+                </a>
+                <a href="{% url 'kuran:ndx' %}" class="hover:text-emerald-600">
+                    <i class="fas fa-book-quran mr-2"></i>{% trans "Kuran" %}
+                </a>
+                <a href="{% url 'hadis:ndx' %}" class="hover:text-emerald-600">
+                    <i class="fas fa-book mr-2"></i>{% trans "Hadis" %}
+                </a>
+                <a href="{% url 'cevsen:ndx' %}" class="hover:text-emerald-600">
+                    <i class="fas fa-star-and-crescent mr-2"></i>{% trans "Cevşen" %}
+                </a>
+                <a href="{% url 'dua:ndx' %}" class="hover:text-emerald-600">
+                    <i class="fas fa-hands-praying mr-2"></i>{% trans "Dualar" %}
+                </a>
+            </div>
+
+            <form action="{% url 'set_language' %}" method="post" id="language-form">
+                {% csrf_token %}
+
+                <input name="next" type="hidden" value="{{ request.get_full_path }}">
+
+                <select name="language" onchange="this.form.submit()"
+                    class="bg-slate-100 border-none rounded-md px-2 py-1 text-sm outline-none cursor-pointer">
+
+                    {% get_current_language as LANGUAGE_CODE %}
+                    {% get_available_languages as LANGUAGES %}
+                    {% get_language_info_list for LANGUAGES as languages %}
+
+                    {% for language in languages %}
+                    <option value="{{ language.code }}" {% if language.code == LANGUAGE_CODE %}selected{% endif %}>
+                        {% if language.code == LANGUAGE_CODE %}{{ language.code|upper }}{% else %}{{ language.code }}{% endif %}
+                    </option>
+                    {% endfor %}
+                </select>
+            </form>
+
+        </div>
+    </nav>
+
+
+    {% block content %}{% endblock content %}
+    <!-- TEK SATIR FOOTER -->
+    <footer class="bg-white border-t pb-20 md:pb-6 py-6 text-center text-slate-500 text-sm">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-center items-center gap-2">
+                <div class="flex items-center">
+                    <i class="fas fa-heart text-red-400 mr-2"></i>
+                    <span class="font-medium text-slate-700">Mübelli.com</span>
+                </div>
+                <span class="hidden md:inline mx-2">|</span>
+                <span>{% trans "İlham, Bilgi, İrfan" %}</span>
+                <span class="hidden md:inline mx-2">|</span>
+                <span>© 2026</span>
+                <span class="hidden md:inline mx-2">|</span>
+                <a href="{% url 'feedback:ndx' unit='footer' location='bana' %}" class="text-emerald-600 hover:text-emerald-800 font-medium">
+                    ZeQ
+                </a>
+            </div>
+        </div>
+
+        <div
+            class="md:hidden fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-md border-t flex justify-around items-center py-3 px-2 z-50 shadow-[0_-2px_10px_rgba(0,0,0,0.05)]">
+            <a href="{% url 'giris:ndx' %}" class="flex flex-col items-center text-slate-600 hover:text-emerald-600">
+                <i class="fas fa-home text-xl"></i>
+                <span class="text-[10px] mt-1">{% trans "Ev" %}</span>
+            </a>
+            <a href="{% url 'kuran:ndx' %}" class="flex flex-col items-center text-slate-600 hover:text-emerald-600">
+                <i class="fas fa-book-quran text-xl"></i>
+                <span class="text-[10px] mt-1">{% trans "Kuran" %}</span>
+            </a>
+            <a href="{% url 'hadis:ndx' %}" class="flex flex-col items-center text-slate-600 hover:text-emerald-600">
+                <i class="fas fa-book text-xl"></i>
+                <span class="text-[10px] mt-1">{% trans "Hadis" %}</span>
+            </a>
+            <a href="{% url 'cevsen:ndx' %}" class="flex flex-col items-center text-slate-600 hover:text-emerald-600">
+                <i class="fas fa-star-and-crescent text-xl"></i>
+                <span class="text-[10px] mt-1">{% trans "Cevşen" %}</span>
+            </a>
+            <a href="{% url 'dua:ndx' %}" class="flex flex-col items-center text-slate-600 hover:text-emerald-600">
+                <i class="fas fa-hands-praying text-xl"></i>
+                <span class="text-[10px] mt-1">{% trans "Dualar" %}</span>
+            </a>
+        </div>
+    </footer>
+    <script>
+        // --- 1. GLOBAL DEĞİŞKENLER ---
+        var currentPreviewAudio = null;
+        let playedPrayers = new Set();
+
+        // Font büyüklüğünü Django'dan gelen değerle başlat, hata varsa 32 yap
+        let currentSize = parseInt("{{ user_prefs.font_sizes.kuran|default:32 }}") || 32;
+
+        // --- 2. EVRENSEL TERCİH GÜNCELLEME (API İLETİŞİMİ) ---
+        function updatePreference(field, key, value) {
+            const formData = new FormData();
+            formData.append('field', field);
+            formData.append('key', key);
+
+            // Obje ise JSON'a çevir, değilse düz değer gönder
+            const finalValue = (typeof value === 'object') ? JSON.stringify(value) : value;
+            formData.append('value', finalValue);
+            formData.append('csrfmiddlewaretoken', '{{ csrf_token }}');
+
+            fetch('{% url "ayarlar:update_pref" %}', {
+                method: 'POST',
+                body: formData,
+                credentials: 'same-origin',
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'ok') {
+                        console.log("Tercih güncellendi: " + key);
+                    }
+                })
+                .catch(error => console.error('Sunucu iletişim hatası:', error));
+        }
+
+        // --- 3. EVRENSEL FONT YÖNETİMİ ---
+        function changeFontSize(delta, module = 'kuran') {
+            currentSize += delta;
+
+            // Güvenlik sınırları: Yazıların çok küçülüp büyümesini engeller
+            if (currentSize < 16) currentSize = 16;
+            if (currentSize > 65) currentSize = 65;
+
+            // Tasarımı bozmamak için sadece '.text-dynamic' sınıflı Arapça metinleri hedef alır
+            const targets = document.querySelectorAll('.text-dynamic');
+            targets.forEach(el => {
+                el.style.fontSize = currentSize + 'px';
+                el.style.lineHeight = (currentSize * 1.8) + 'px';
+            });
+
+            // Meal fontu ana fontun %65'i kadar küçülür (Görsel denge için)
+            const mealTargets = document.querySelectorAll('.text-dynamic-meal');
+            mealTargets.forEach(el => {
+                el.style.fontSize = Math.max(14, Math.round(currentSize * 0.65)) + 'px';
+            });
+
+            // Sidebar'daki rakamı (Örn: 32px) günceller
+            const labels = document.querySelectorAll('.font-size-label');
+            labels.forEach(l => l.innerText = currentSize + 'px');
+
+            // Ayarı veritabanına kaydet (sadece kullanıcı değiştirdiyse)
+            if (delta !== 0) {
+                updatePreference('font_sizes', module, currentSize);
+            }
+        }
+
+        // --- 4. TERCÜME / MEAL GİZLE-AÇ SİSTEMİ ---
+        function handleTranslationToggle(module, value) {
+            updatePreference('translations', module, value);
+
+            // Hem genel sınıfları hem de Kuran'a özel ana kapsayıcıyı hedef alıyoruz
+            const mealSection = document.getElementById('meal-section-container');
+            const mealElements = document.querySelectorAll('.meal-container, .meal-row-wrapper');
+
+            if (value === 'none') {
+                if (mealSection) mealSection.classList.add('hidden');
+                mealElements.forEach(el => el.classList.add('hidden'));
+            } else {
+                // Yeni bir meal seçildiğinde içeriğin gelmesi için sayfa yenilenmeli
+                location.reload();
+            }
+        }
+
+        // --- 5. FAVORİ VE YER İŞARETİ (PIN) SİSTEMİ ---
+        function handleUniversalAction(type, module, id, element) {
+            updatePreference(type + 's', module, id);
+
+            if (type === 'favorite') {
+                const icon = element.querySelector('i');
+                if (icon) {
+                    // Renk ve dolgu değişimi
+                    icon.classList.toggle('fa-solid');
+                    icon.classList.toggle('fa-regular');
+
+                    if (module === 'hadis' || module === 'cevsen') {
+                        element.classList.toggle('text-rose-500');
+                        element.classList.toggle('text-slate-400');
+                    } else {
+                        icon.classList.toggle('text-amber-500');
+                    }
+                }
+                showToast('{% trans "Bilgi" %}', '{% trans "Favoriler güncellendi" %}');
+            }
+
+            if (type === 'bookmark') {
+                // Kuran sayfasındaysak eski pinleri söndür (Sadece bir tane aktif kalabilir)
+                if (module === 'kuran') {
+                    document.querySelectorAll('.pin-icon').forEach(p => {
+                        p.classList.add('opacity-0', 'text-slate-300');
+                        p.classList.remove('opacity-100', 'text-blue-600');
+                    });
+                }
+                // Yeni seçilen pini parlat
+                element.classList.remove('opacity-0', 'text-slate-300');
+                element.classList.add('opacity-100', 'text-blue-600');
+                showToast('{% trans "Yer İşareti" %}', '{% trans "Kaldığınız yer kaydedildi" %}');
+            }
+        }
+
+        // --- 6. BİLDİRİM VE EZAN SİSTEMİ ---
+        function showToast(title, message) {
+            const toast = document.getElementById('notification-toast');
+            const tTitle = document.getElementById('toast-title');
+            const tBody = document.getElementById('toast-body');
+            if (!toast || !tTitle || !tBody) return;
+
+            tTitle.innerText = title;
+            tBody.innerText = message;
+            toast.classList.remove('translate-x-full');
+            setTimeout(() => toast.classList.add('translate-x-full'), 5000);
+        }
+
+        function playEzan(soundFile, prayerName) {
+            showToast("{% trans 'Vakit Geldi' %}", `${prayerName} {% trans 'vakti girdi.' %}`);
+            const audio = new Audio(`/static/sounds/${soundFile}`);
+            audio.play().catch(e => console.warn("Otomatik ses tarayıcı tarafından engellendi."));
+        }
+
+        // --- 7. NAMAZ VAKTİ SAYACI ---
+        function startPrayerCountdown() {
+            const prayerBoxes = document.querySelectorAll('.prayer-box');
+            const display = document.getElementById('countdown-timer');
+            const nameDisplay = document.getElementById('next-prayer-name');
+            const container = document.getElementById('next-prayer-counter');
+
+            let userSettings = {};
+            const rawNotificationPrefs = '{{ user_prefs_notification_json|escapejs }}';
+            if (rawNotificationPrefs) {
+                try {
+                    userSettings = JSON.parse(rawNotificationPrefs);
+                } catch (e) { console.error("Ayarlar JSON hatası", e); }
+            }
+
+            function checkAndPlay() {
+                const now = new Date();
+                let nextPrayer = null;
+                let minDiff = Infinity;
+
+                prayerBoxes.forEach(box => {
+                    const pId = box.dataset.id;
+                    const [h, m] = box.dataset.time.split(':');
+                    const pTime = new Date();
+                    pTime.setHours(parseInt(h), parseInt(m), 0, 0);
+
+                    if (pTime < now) pTime.setDate(pTime.getDate() + 1);
+                    const diff = pTime - now;
+
+                    if (diff < minDiff) {
+                        minDiff = diff;
+                        nextPrayer = { name: box.dataset.name, time: pTime };
+                    }
+
+                    const settings = userSettings[pId];
+                    if (settings) {
+                        const dateKey = pTime.toDateString();
+                        // Tam vaktinde bildirim
+                        if (settings.at_time && (settings.at_time.enabled === true || settings.at_time.enabled === 'true')) {
+                            if (Math.abs(diff) < 2000) {
+                                const key = pId + "_at_" + dateKey;
+                                if (!playedPrayers.has(key)) {
+                                    playEzan(settings.at_time.sound, box.dataset.name);
+                                    playedPrayers.add(key);
+                                }
+                            }
+                        }
+                    }
+                });
+
+                if (nextPrayer && display) {
+                    if (container) container.classList.remove('hidden');
+                    if (nameDisplay) nameDisplay.innerText = `${nextPrayer.name} {% trans 'Vaktine Kalan' %}`;
+
+                    const hours = Math.floor(minDiff / 3600000);
+                    const minutes = Math.floor((minDiff % 3600000) / 60000);
+                    const seconds = Math.floor((minDiff % 60000) / 1000);
+                    display.innerText = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+                }
+            }
+            setInterval(checkAndPlay, 1000);
+            checkAndPlay();
+        }
+
+        // --- 8. SAYFA OKUNDU İŞARETLEME (KURAN, HADİS, CEVŞEN) ---
+        function markAsRead(itemId, moduleType, markRange = false) {
+            if (moduleType === 'kuran') {
+                // Kuran sayfası okundu olarak işaretle
+                const currentPage = parseInt(itemId);
+
+                // Görsel değişim
+                const btn = document.getElementById(`btn-read-${itemId}`);
+                if (btn) {
+                    btn.classList.replace('bg-slate-50', 'bg-emerald-50');
+                    btn.classList.replace('text-slate-400', 'text-emerald-600');
+                    btn.classList.replace('border-slate-100', 'border-emerald-100');
+                    const icon = btn.querySelector('i');
+                    const span = btn.querySelector('span');
+                    if (icon) icon.classList.replace('fa-check-circle', 'fa-check-double');
+                    if (span) span.innerText = "{% trans 'Okundu' %}";
+                }
+
+                if (markRange) {
+                    // 1'den bu sayfaya kadar hepsini okundu yap
+                    updatePreference('bookmarks', 'kuran', { 'action': 'mark_range', 'last_page': currentPage });
+                    showToast('{% trans "Başarılı" %}', `1-${currentPage} {% trans "arası sayfalar okundu olarak işaretlendi." %}`);
+                } else {
+                    // Sadece bu sayfayı okundu yap
+                    updatePreference('bookmarks', 'kuran', { 'action': 'add_read', 'last_page': currentPage });
+                    showToast('{% trans "Başarılı" %}', `${currentPage}. {% trans "sayfa okundu olarak işaretlendi." %}`);
+                }
+
+                // Sonraki sayfaya git
+                let nextPage = currentPage + 1;
+                if (nextPage <= 604) {
+                    setTimeout(() => {
+                        window.location.href = `?sayfa=${nextPage}`;
+                    }, 500);
+                }
+            } else if (moduleType === 'hadis') {
+                // Hadis için butonun rengini ve metnini anında değiştir
+                const btn = document.getElementById(`btn-read-${itemId}`);
+                if (btn) {
+                    const icon = btn.querySelector('i');
+                    const span = btn.querySelector('span');
+
+                    // Görsel Değişim
+                    btn.classList.replace('bg-slate-50', 'bg-emerald-50');
+                    btn.classList.replace('text-slate-400', 'text-emerald-600');
+                    btn.classList.replace('border-slate-100', 'border-emerald-100');
+
+                    if (icon) {
+                        icon.classList.replace('fa-check-circle', 'fa-check-double');
+                    }
+                    if (span) {
+                        span.innerText = "{% trans 'Okundu' %}";
+                    }
+                }
+
+                // Veritabanına "Bu hadis okundu" bilgisini gönder
+                updatePreference('bookmarks', 'hadis', { 'action': 'add_read', 'id': itemId });
+                showToast('{% trans "Başarılı" %}', '{% trans "Hadis okunanlara eklendi." %}');
+            } else if (moduleType === 'cevsen') {
+                // Cevşen için görsel değişim
+                const btn = document.getElementById(`btn-read-${itemId}`);
+                if (btn) {
+                    btn.classList.replace('bg-slate-50', 'bg-emerald-50');
+                    btn.classList.replace('text-slate-400', 'text-emerald-600');
+                    const icon = btn.querySelector('i');
+                    const span = btn.querySelector('span');
+                    if (icon) icon.classList.replace('fa-check-circle', 'fa-check-double');
+                    if (span) span.innerText = "{% trans 'Okundu' %}";
+                }
+                // Veritabanına "Bab okundu" olarak kaydet
+                updatePreference('bookmarks', 'cevsen', { 'id': itemId, 'action': 'add_read' });
+                showToast('{% trans "Başarılı" %}', '{% trans "Bab okunanlara eklendi." %}');
+
+                // Sonraki bab'a git (URL'de aralik parametresi yoksa)
+                const urlParams = new URLSearchParams(window.location.search);
+                if (!urlParams.get('aralik')) {
+                    // Tek bab modunda, sonraki bab'a geç
+                    setTimeout(() => {
+                        const nextUrl = document.querySelector('a[href*="?bab="]');
+                        // next_url varsa ona git
+                        const nextLink = document.querySelector('.flex a[href^="?bab="]:last-child');
+                        if (nextLink) {
+                            window.location.href = nextLink.href;
+                        } else {
+                            // Mevcut bab numarasını al ve +1 yap
+                            const currentBab = urlParams.get('bab');
+                            if (currentBab && parseInt(currentBab) < 100) {
+                                window.location.href = `?bab=${parseInt(currentBab) + 1}`;
+                            }
+                        }
+                    }, 500);
+                }
+            } else if (moduleType === 'dua') {
+                // Dua için görsel değişim
+                const btn = document.getElementById(`btn-read-${itemId}`);
+                if (btn) {
+                    btn.classList.replace('bg-slate-50', 'bg-emerald-50');
+                    btn.classList.replace('text-slate-400', 'text-emerald-600');
+                    const icon = btn.querySelector('i');
+                    const span = btn.querySelector('span');
+                    if (icon) icon.classList.replace('fa-check-circle', 'fa-check-double');
+                    if (span) span.innerText = "{% trans 'Okundu' %}";
+                }
+                // Veritabanına "Dua okundu" olarak kaydet
+                updatePreference('bookmarks', 'dua', { 'id': itemId, 'action': 'add_read' });
+                showToast('{% trans "Başarılı" %}', '{% trans "Dua okunanlara eklendi." %}');
+
+                // Sonraki duaya git
+                setTimeout(() => {
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const currentDua = urlParams.get('dua');
+                    if (currentDua) {
+                        window.location.href = `?dua=${parseInt(currentDua) + 1}`;
+                    } else {
+                        location.reload();
+                    }
+                }, 500);
+            }
+        }
+
+        // Çoklu bab/sayfa/hadis için toplu okundu işaretleme
+        function markAllAsRead(moduleType, itemIds) {
+            if (moduleType === 'cevsen') {
+                // Tüm babları tek seferde okundu olarak işaretle
+                updatePreference('bookmarks', 'cevsen', { 'ids': itemIds, 'action': 'add_read' });
+                showToast('{% trans "Başarılı" %}', `${itemIds.length} {% trans "bab okundu olarak işaretlendi." %}`);
+                setTimeout(() => location.reload(), 500);
+            } else if (moduleType === 'kuran') {
+                // Tüm sayfaları tek seferde okundu olarak işaretle
+                updatePreference('bookmarks', 'kuran', { 'action': 'add_read', 'pages': itemIds });
+                showToast('{% trans "Başarılı" %}', `${itemIds.length} {% trans "sayfa okundu olarak işaretlendi." %}`);
+                setTimeout(() => location.reload(), 500);
+            } else if (moduleType === 'hadis') {
+                // Tüm hadisleri tek seferde okundu olarak işaretle
+                updatePreference('bookmarks', 'hadis', { 'ids': itemIds, 'action': 'add_read' });
+                showToast('{% trans "Başarılı" %}', `${itemIds.length} {% trans "hadis okundu olarak işaretlendi." %}`);
+                setTimeout(() => location.reload(), 500);
+            } else if (moduleType === 'dua') {
+                // Tüm duaları tek seferde okundu olarak işaretle
+                updatePreference('bookmarks', 'dua', { 'ids': itemIds, 'action': 'add_read' });
+                showToast('{% trans "Başarılı" %}', `${itemIds.length} {% trans "dua okundu olarak işaretlendi." %}`);
+                setTimeout(() => location.reload(), 500);
+            }
+        }
+
+        // Okunanları sıfırlama
+        function clearReadHistory(moduleType) {
+            if (confirm("{% trans 'Tüm okuma geçmişi silinecek. Emin misiniz?' %}")) {
+                fetch('/api/clear-read-history/', {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': '{{ csrf_token }}'
+                    },
+                    body: JSON.stringify({ module: moduleType })
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            showToast("{% trans 'Başarılı' %}", "{% trans 'Okuma geçmişi sıfırlandı.' %}");
+                            setTimeout(() => location.reload(), 500);
+                        } else {
+                            showToast("{% trans 'Hata' %}", data.message || "{% trans 'Bir hata oluştu.' %}");
+                        }
+                    })
+                    .catch(err => {
+                        showToast("{% trans 'Hata' %}", "{% trans 'Bağlantı hatası.' %}");
+                    });
+            }
+        }
+
+        // --- 9. MOBİL SİDEBAR YÖNETİMİ ---
+        function toggleSidebar() {
+            const sidebar = document.querySelector('aside');
+            if (sidebar) {
+                sidebar.classList.toggle('active');
+                // Body scroll'u engelle/aç
+                document.body.style.overflow = sidebar.classList.contains('active') ? 'hidden' : '';
+            }
+        }
+
+        // Sidebar dışına tıklanınca kapat
+        document.addEventListener('click', (e) => {
+            const sidebar = document.querySelector('aside');
+            const toggleBtn = e.target.closest('button[onclick*="toggleSidebar"]');
+
+            if (sidebar && sidebar.classList.contains('active') && !toggleBtn) {
+                if (!sidebar.contains(e.target)) {
+                    sidebar.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            }
+        });
+
+        // --- 10. BAŞLATICI ---
+        window.addEventListener('DOMContentLoaded', () => {
+            // Fontu başlangıçta ayarla
+            changeFontSize(0, '{{ module_type|default:"kuran" }}');
+            // Sayacı başlat
+            startPrayerCountdown();
+        });
+    </script>
+
+{# PWA Service Worker Kaydı ve Push Notification Desteği #}
+<script>
+    const i18n_notif = {
+        titleSuffix: "{% trans 'Vakti' %}",
+        bodySuffix: "{% trans 'vakti girdi. Hayırlı ibadetler.' %}",
+        btnOpen: "{% trans 'Aç' %}",
+        btnClose: "{% trans 'Kapat' %}"
+    };
+
+    const prayerTranslations = {
+        title: "{% trans '%(prayer)s Vakti' %}",
+        body: "{% trans '%(prayer)s vakti girdi. Hayırlı ibadetler.' %}",
+        open: "{% trans 'Aç' %}",
+        close: "{% trans 'Kapat' %}"
+    };
+
+    // PWA ve Push Notification Yönetimi
+    const MubelliPWA = {
+        swRegistration: null,
+
+        // Service Worker Kaydı
+        async init() {
+            if (!('serviceWorker' in navigator)) {
+                console.log('Service Worker desteklenmiyor');
+                return;
+            }
+
+            try {
+                this.swRegistration = await navigator.serviceWorker.register("{% url 'serviceworker' %}");
+                console.log('ServiceWorker kayit basarili:', this.swRegistration.scope);
+
+                // Guncelleme kontrolu
+                this.swRegistration.addEventListener('updatefound', () => {
+                    const newWorker = this.swRegistration.installing;
+                    newWorker.addEventListener('statechange', () => {
+                        if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                            this.showUpdateNotification();
+                        }
+                    });
+                });
+
+                // Service Worker'dan gelen mesajlari dinle
+                navigator.serviceWorker.addEventListener('message', (event) => {
+                    this.handleSWMessage(event.data);
+                });
+
+                // Bildirim izni kontrolu
+                this.checkNotificationPermission();
+
+            } catch (err) {
+                console.log('ServiceWorker kayit hatasi:', err);
+            }
+        },
+
+        // SW mesajlarini isle
+        handleSWMessage(data) {
+            switch (data.type) {
+                case 'PLAY_SOUND':
+                    this.playNotificationSound(data.soundType, data.vakitKey);
+                    break;
+                case 'CHECK_PRAYER_TIMES':
+                    // Namaz vakitlerini kontrol et ve SW'a gonder
+                    this.checkPrayerTimesForSW();
+                    break;
+            }
+        },
+
+        // Bildirim sesi cal - Kullanici tercihine gore ezan sesi
+        playNotificationSound(soundType, vakitKey) {
+            // Kullanicinin secili ezan sesini al (varsayilan: ezan1)
+            let userSettings = {};
+            try {
+                {% if user_prefs_notification_json %}
+                userSettings = JSON.parse('{{ user_prefs_notification_json|escapejs }}');
+                {% endif %}
+            } catch (e) { }
+
+            // Vakit ayarlarindan ses dosyasini al
+            let soundFile = '/static/sounds/ezan1.mp3';
+            if (vakitKey && userSettings[vakitKey] && userSettings[vakitKey].at_time) {
+                soundFile = '/static/sounds/' + (userSettings[vakitKey].at_time.sound || 'ezan1.mp3');
+            }
+
+            const audio = new Audio(soundFile);
+            audio.play().catch(e => {
+                console.warn('Ses calinamadi:', e);
+            });
+        },
+
+        // Bildirim izni kontrolu ve isteme
+        async checkNotificationPermission() {
+            if (!('Notification' in window)) {
+                console.log('Bildirimler desteklenmiyor');
+                return false;
+            }
+
+            if (Notification.permission === 'granted') {
+                return true;
+            }
+
+            if (Notification.permission !== 'denied') {
+                // Kullanici henuz karar vermemis, izin iste
+                const permission = await Notification.requestPermission();
+                return permission === 'granted';
+            }
+
+            return false;
+        },
+
+        // Push izni iste
+        async requestPushPermission() {
+            const hasPermission = await this.checkNotificationPermission();
+            if (!hasPermission) {
+                showToast('{% trans "Bildirim" %}', '{% trans "Bildirim izni verilemedi" %}');
+                return false;
+            }
+
+            // Push subscription olustur (VAPID key gerekli - sunucu tarafinda ayarlanmali)
+            // Bu ornekte sadece local notification kullanilacak
+            showToast('{% trans "Bildirim" %}', '{% trans "Bildirimler aktif" %}');
+            return true;
+        },
+
+        // Yerel bildirim gonder
+        async showLocalNotification(title, options = {}) {
+            const hasPermission = await this.checkNotificationPermission();
+
+            // registration kontrolü ve izin kontrolü
+            if (!hasPermission || !this.swRegistration) {
+                console.warn("Bildirim izni yok veya Service Worker kayıtlı değil.");
+                return;
+            }
+
+            // URL'leri tam URL'ye çevirerek ikon hatasını önleyelim
+            const origin = window.location.origin;
+
+            const defaultOptions = {
+                icon: origin + '/static/icons/icon-192x192.png',
+                badge: origin + '/static/icons/icon-72x72.png',
+                vibrate: [200, 100, 200],
+                tag: 'mubelli-local',
+                renotify: true, // Aynı tag geldiğinde telefonu tekrar titretir/ses çıkarır
+                ...options
+            };
+
+            try {
+                // showNotification asenkrondur, await ile beklemek daha sağlıklıdır
+                await this.swRegistration.showNotification(title, defaultOptions);
+            } catch (error) {
+                console.error("Bildirim gösterilirken hata oluştu:", error);
+            }
+        },
+
+        async showPrayerNotification(prayerName, playSound = true) {
+            // Kelime sırasını korumak için replace kullanıyoruz
+            const title = prayerTranslations.title.replace('%(prayer)s', prayerName);
+            const body = prayerTranslations.body.replace('%(prayer)s', prayerName);
+
+            await this.showLocalNotification(
+                title,
+                {
+                    body: body,
+                    tag: 'prayer-time',
+                    requireInteraction: true,
+                    actions: [
+                        { action: 'open', title: prayerTranslations.open },
+                        { action: 'dismiss', title: prayerTranslations.close }
+                    ]
+                }
+            );
+
+            if (playSound) {
+                // Çok dilli destek için sabah vaktini farklı dillerde de tanıyalım
+                const morningKeys = ['sabah', 'fajr', 'fadjr', 'morning'];
+                const isMorning = morningKeys.some(key => prayerName.toLowerCase().includes(key));
+
+                const soundType = isMorning ? 'sabah' : 'normal';
+                this.playNotificationSound('ezan', soundType);
+            }
+        },
+
+        // Guncelleme bildirimi
+        showUpdateNotification() {
+            const updateDiv = document.createElement('div');
+            updateDiv.className = 'fixed bottom-20 left-4 right-4 md:left-auto md:right-4 md:w-80 bg-emerald-600 text-white p-4 rounded-xl shadow-lg z-50 flex items-center justify-between';
+            updateDiv.innerHTML = `
+                <span class="text-sm">Yeni surum mevcut!</span>
+                <button onclick="MubelliPWA.applyUpdate(this)" class="bg-white text-emerald-600 px-3 py-1 rounded-lg text-sm font-bold">
+                    Guncelle
+                </button>
+            `;
+            document.body.appendChild(updateDiv);
+        },
+
+        // Guncellemeyi uygula
+        applyUpdate(btn) {
+            if (this.swRegistration && this.swRegistration.waiting) {
+                this.swRegistration.waiting.postMessage({ type: 'SKIP_WAITING' });
+            }
+            btn.parentElement.remove();
+            window.location.reload();
+        },
+
+        // SW icin namaz vakitlerini kontrol et
+        checkPrayerTimesForSW() {
+            const prayerBoxes = document.querySelectorAll('.prayer-box');
+            const times = [];
+            prayerBoxes.forEach(box => {
+                times.push({
+                    id: box.dataset.id,
+                    name: box.dataset.name,
+                    time: box.dataset.time
+                });
+            });
+            // SW'a gonder
+            if (navigator.serviceWorker.controller) {
+                navigator.serviceWorker.controller.postMessage({
+                    type: 'PRAYER_TIMES',
+                    times: times
+                });
+            }
+        }
+    };
+
+    // Sayfa yuklendiginde PWA'yi baslat
+    window.addEventListener('load', () => {
+        MubelliPWA.init();
+    });
+
+    // Global erisim icin
+    window.MubelliPWA = MubelliPWA;
+</script>
+
+    {% block js %}{% endblock js %}
+
+</body>
+
+</html>

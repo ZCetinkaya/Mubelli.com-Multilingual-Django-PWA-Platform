@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mubelli.com</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8fafc; font-family: 'Inter', sans-serif; }
+        .pastel-green { background-color: #d1fae5; }
+        .pastel-blue { background-color: #dbeafe; }
+        .pastel-gold { background-color: #fef3c7; }
+    </style>
+</head>
+<body>
+
+<nav class="bg-white shadow-sm border-b sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+        <div class="font-bold text-xl text-slate-700">Logom</div>
+        <div class="hidden md:flex space-x-6 text-slate-600 font-medium">
+            <a href="#" class="hover:text-emerald-600">Home</a>
+            <a href="#" class="hover:text-emerald-600">Kuran</a>
+            <a href="#" class="hover:text-emerald-600">Hadis</a>
+            <a href="#" class="hover:text-emerald-600">Cevşen</a>
+            <a href="#" class="hover:text-emerald-600">Dualar</a>
+        </div>
+        <select class="bg-slate-100 border-none rounded-md px-2 py-1 text-sm outline-none">
+            <option>TR</option>
+            <option>EN</option>
+            <option>FR</option>
+        </select>
+    </div>
+</nav>
+
+<main class="max-w-6xl mx-auto px-4 py-8">
+
+<div class="flex flex-col lg:flex-row gap-6 items-start">
+
+    <aside class="w-full lg:w-80 space-y-4 lg:sticky lg:top-24">
+        
+        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+            <div class="flex flex-col gap-1">
+                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Arama Sonucu</span>
+                <h3 class="text-lg font-bold text-slate-700 italic">"#Sabır" etiketli ayetler</h3>
+                <p class="text-xs text-emerald-600 font-bold mt-2">14 Ayet Bulundu</p>
+            </div>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+            <h3 class="font-bold text-slate-700 text-sm mb-4 flex items-center">
+                <i class="fa-solid fa-sliders mr-2 text-emerald-500"></i> Görünüm
+            </h3>
+            <div class="space-y-4">
+                <div>
+                    <label class="text-[11px] font-bold text-slate-400 uppercase mb-2 block tracking-wider">Hat Tipi</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button class="px-2 py-2 border-2 border-emerald-500 bg-emerald-50 rounded-xl text-xs font-bold text-emerald-700">Klasik</button>
+                        <button class="px-2 py-2 border-2 border-transparent bg-slate-50 hover:bg-slate-100 rounded-xl text-xs font-bold text-slate-600 transition">Modern</button>
+                    </div>
+                </div>                
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-bold text-slate-500 uppercase">Yazı Boyutu</span>
+                    <span class="font-size-label text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">24px</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="changeFontSize(-2)" class="w-8 h-8 bg-slate-50 rounded-lg border flex items-center justify-center hover:bg-white">-</button>
+                    <div class="flex-1 h-1 bg-slate-100 rounded-full"></div>
+                    <button onclick="changeFontSize(2)" class="w-8 h-8 bg-slate-50 rounded-lg border flex items-center justify-center hover:bg-white">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+            <h3 class="font-bold text-slate-700 text-sm mb-4 flex items-center">
+                <i class="fa-solid fa-filter mr-2 text-emerald-500"></i> Sureye Göre Süz
+            </h3>
+            <div class="max-h-48 overflow-y-auto space-y-2 pr-2 custom-scrollbar">
+                <label class="flex items-center justify-between p-2 hover:bg-slate-50 rounded-lg cursor-pointer">
+                    <span class="text-xs text-slate-600">Bakara</span>
+                    <span class="text-[10px] bg-slate-100 px-2 rounded-full font-bold">4</span>
+                </label>
+                <label class="flex items-center justify-between p-2 hover:bg-slate-50 rounded-lg cursor-pointer">
+                    <span class="text-xs text-slate-600">Âl-i İmrân</span>
+                    <span class="text-[10px] bg-slate-100 px-2 rounded-full font-bold">2</span>
+                </label>
+                <label class="flex items-center justify-between p-2 hover:bg-slate-50 rounded-lg cursor-pointer">
+                    <span class="text-xs text-slate-600">Asr</span>
+                    <span class="text-[10px] bg-slate-100 px-2 rounded-full font-bold">1</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+            <h3 class="font-bold text-slate-700 text-sm mb-3">Benzer Temalar</h3>
+            <div class="flex flex-wrap gap-2">
+                <a href="#" class="text-[10px] px-2 py-1 bg-slate-100 text-slate-600 rounded-md hover:bg-emerald-50 hover:text-emerald-700 transition font-bold uppercase">#Tevekkül</a>
+                <a href="#" class="text-[10px] px-2 py-1 bg-slate-100 text-slate-600 rounded-md hover:bg-emerald-50 hover:text-emerald-700 transition font-bold uppercase">#İman</a>
+                <a href="#" class="text-[10px] px-2 py-1 bg-slate-100 text-slate-600 rounded-md hover:bg-emerald-50 hover:text-emerald-700 transition font-bold uppercase">#Cennet</a>
+            </div>
+        </div>
+
+    </aside>
+
+    <section class="flex-1 w-full space-y-6">
+        
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden group">
+            <div class="bg-slate-50/50 px-6 py-3 border-b border-slate-100 flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <span class="px-3 py-1 bg-emerald-600 text-white text-[10px] font-bold rounded-lg shadow-sm">Bakara, 153</span>
+                    <span class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Medine Dönemi</span>
+                </div>
+                <div class="flex gap-2">
+                    <button title="Kaydet" class="text-slate-300 hover:text-emerald-500 transition"><i class="fa-regular fa-bookmark"></i></button>
+                    <button title="Paylaş" class="text-slate-300 hover:text-emerald-500 transition"><i class="fa-solid fa-share-nodes"></i></button>
+                </div>
+            </div>
+            
+            <div class="p-8">
+                <div dir="rtl" class="text-dynamic text-right text-3xl md:text-4xl text-slate-800 leading-[4rem] mb-6">
+                    يَا أَيُّهَا الَّذِينَ آمَنُوا اسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ ۚ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ
+                </div>
+                
+                <div class="flex gap-4 items-start border-t pt-6">
+                    <i class="fa-solid fa-quote-left text-emerald-200 text-xl mt-1"></i>
+                    <p class="text-dynamic text-slate-600 leading-relaxed text-sm md:text-base italic">
+                        "Ey iman edenler! Sabır ve namazla (Allah’tan) yardım isteyin. Şüphesiz Allah sabredenlerle beraberdir."
+                    </p>
+                </div>
+            </div>
+
+            <div class="px-8 py-3 bg-emerald-50/30 flex justify-end">
+                <a href="#" class="text-[11px] font-bold text-emerald-700 hover:underline flex items-center gap-1">
+                    Ayet Tefsirini Oku <i class="fa-solid fa-chevron-right text-[8px]"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden group">
+            <div class="bg-slate-50/50 px-6 py-3 border-b border-slate-100 flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <span class="px-3 py-1 bg-emerald-600 text-white text-[10px] font-bold rounded-lg shadow-sm">Asr, 3</span>
+                    <span class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Mekke Dönemi</span>
+                </div>
+                <div class="flex gap-2">
+                    <button class="text-slate-300 hover:text-emerald-500 transition"><i class="fa-regular fa-bookmark"></i></button>
+                    <button class="text-slate-300 hover:text-emerald-500 transition"><i class="fa-solid fa-share-nodes"></i></button>
+                </div>
+            </div>
+
+            <div class="p-8">
+                <div dir="rtl" class="text-dynamic text-right text-3xl md:text-4xl text-slate-800 leading-[4rem] mb-6">
+                    وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ
+                </div>
+                <div class="flex gap-4 items-start border-t pt-6">
+                    <i class="fa-solid fa-quote-left text-emerald-200 text-xl mt-1"></i>
+                    <p class="text-dynamic text-slate-600 leading-relaxed text-sm md:text-base italic">
+                        "...Birbirlerine hakkı tavsiye edenler ve birbirlerine sabrı tavsiye edenler (müstesnadır)."
+                    </p>
+                </div>
+            </div>
+
+            <div class="px-6 py-4 bg-emerald-50/30 border-t border-emerald-50/50 flex flex-col md:flex-row justify-between items-center gap-4">
+                
+                <div class="flex flex-wrap gap-2">
+                    <a href='#'>
+                        <span class="text-[9px] font-bold text-emerald-600 bg-white border border-emerald-100 px-2 py-1 rounded-md uppercase tracking-tighter">
+                            <i class="fa-solid fa-tag mr-1 opacity-70"></i> Sabır
+                        </span>
+                    </a>
+                    <a href='#'>
+                        <span class="text-[9px] font-bold text-emerald-600 bg-white border border-emerald-100 px-2 py-1 rounded-md uppercase tracking-tighter">
+                            <i class="fa-solid fa-tag mr-1 opacity-70"></i> Tavsiye
+                        </span>
+                    </a>
+                    <a href='#'>
+                        <span class="text-[9px] font-bold text-emerald-600 bg-white border border-emerald-100 px-2 py-1 rounded-md uppercase tracking-tighter">
+                            <i class="fa-solid fa-tag mr-1 opacity-70"></i> Hakikat
+                        </span>
+                    </a>                                        
+
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <a href="#" class="text-[11px] font-bold text-emerald-700 hover:underline flex items-center gap-1">
+                        Asr Suresi <i class="fa-solid fa-chevron-right text-[8px]"></i>
+                    </a>
+                    <a href="#" class="text-[11px] font-bold text-emerald-700 hover:underline flex items-center gap-1">
+                        İçeren Sayfa <i class="fa-solid fa-chevron-right text-[8px]"></i>
+                    </a>
+                </div>
+            </div>            
+        </div>
+
+    </section>
+</div>
+
+</main>
+
+<footer class="mt-20 py-8 text-center text-slate-400 text-sm">
+    &copy; 2024 Tasarım Rehberi. Tüm hakları saklıdır.
+</footer>
+
+</body>
+</html>

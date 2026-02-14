@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block content %}
+<main class="max-w-6xl mx-auto px-4 py-8">
+<div class="flex items-center justify-center min-h-[60vh]">
+    <div class="max-w-md w-full bg-white rounded-3xl shadow-sm border border-slate-100 p-10 text-center space-y-6">
+        
+        <div class="relative mx-auto w-24 h-24 bg-emerald-50 rounded-full flex items-center justify-center text-emerald-600">
+            <i class="fa-solid fa-check text-4xl animate-bounce"></i>
+            <div class="absolute inset-0 border-4 border-emerald-100 rounded-full animate-ping opacity-25"></div>
+        </div>
+
+        <div class="space-y-2">
+            <h2 class="text-2xl font-black text-slate-800 tracking-tight">{% trans "Mesajınız Alındı!" %}</h2>
+            <p class="text-slate-500 text-sm leading-relaxed">
+                {% trans "Geri bildiriminiz bizim için çok değerli. Ekibimiz mesajınızı inceleyecek ve gerekirse sizinle iletişime geçecektir." %}
+            </p>
+        </div>
+
+        <div class="pt-4">
+            {% if request.GET.next %}
+                <a href="{{ request.GET.next }}"
+                class="inline-flex items-center justify-center gap-2 px-8 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-sm transition-all shadow-lg shadow-emerald-100">
+                    <i class="fa-solid fa-arrow-left text-[10px]"></i>
+                    {% trans "KALDIĞINIZ YERDEN DEVAM EDİN" %}
+                </a>
+            {% else %}
+                <a href="/"
+                class="inline-flex items-center justify-center gap-2 px-8 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-sm transition-all shadow-lg shadow-emerald-100">
+                    <i class="fa-solid fa-house text-[10px]"></i>
+                    {% trans "ANASAYFAYA DÖN" %}
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+</main>
+{% endblock %}

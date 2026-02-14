@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PWA İkon Üretici</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; margin-bottom: 20px; }
+        .upload-area { border: 3px dashed #ccc; padding: 40px; text-align: center; margin: 20px 0; border-radius: 10px; cursor: pointer; }
+        .upload-area:hover { border-color: #4CAF50; background: #f9f9f9; }
+        #preview { max-width: 200px; margin: 20px auto; display: none; }
+        .sizes { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px; margin: 20px 0; }
+        .size-item { background: #e3f2fd; padding: 10px; border-radius: 5px; text-align: center; }
+        .download-btn { background: #4CAF50; color: white; border: none; padding: 12px 24px; border-radius: 5px; cursor: pointer; font-size: 16px; margin-top: 20px; }
+        .download-btn:hover { background: #45a049; }
+        .size-list { margin-top: 30px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📱 PWA İkon Üretici</h1>
+        
+        <div class="upload-area" id="dropArea">
+            <p>PNG veya SVG dosyanızı sürükleyin veya tıklayın</p>
+            <input type="file" id="fileInput" accept=".png,.svg,.jpg,.jpeg" style="display: none;">
+        </div>
+        
+        <img id="preview" alt="Önizleme">
+        
+        <div class="size-list">
+            <h3>📏 Oluşturulacak Boyutlar:</h3>
+            <table>
+                <tr><th>Boyut</th><th>Kullanım</th><th>Örnek</th></tr>
+                <tr><td>512x512 px</td><td>PWA Ana İkon</td><td><div style="width:20px;height:20px;background:#4CAF50;"></div></td></tr>
+                <tr><td>192x192 px</td><td>Manifest İkon</td><td><div style="width:15px;height:15px;background:#2196F3;"></div></td></tr>
+                <tr><td>180x180 px</td><td>iOS Home Screen</td><td><div style="width:12px;height:12px;background:#FF9800;"></div></td></tr>
+                <tr><td>152x152 px</td><td>iOS Retina</td><td><div style="width:10px;height:10px;background:#9C27B0;"></div></td></tr>
+                <tr><td>144x144 px</td><td>IE10 Metro</td><td><div style="width:8px;height:8px;background:#F44336;"></div></td></tr>
+                <tr><td>128x128 px</td><td>Windows Tile</td><td><div style="width:6px;height:6px;background:#795548;"></div></td></tr>
+                <tr><td>96x96 px</td><td>Google TV</td><td><div style="width:4px;height:4px;background:#607D8B;"></div></tr>
+                <tr><td>72x72 px</td><td>Android Notifications</td><td><div style="width:3px;height:3px;background:#009688;"></div></tr>
+            </table>
+        </div>
+        
+        <button class="download-btn" onclick="generateIcons()">🛠️ İkonları Oluştur ve İndir (ZIP)</button>
+        
+        <div style="margin-top: 30px; padding: 15px; background: #e8f5e9; border-radius: 5px;">
+            <h3>💡 Tavsiyeler:</h3>
+            <ul style="margin-left: 20px;">
+                <li>En az 512x512 px boyutunda bir logo ile başlayın</li>
+                <li>Arkaplan transparan olmalı (PNG)</li>
+                <li>Basit ve tanınabilir tasarımlar kullanın</li>
+                <li>Renkler yüksek kontrastlı olmalı</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        const fileInput = document.getElementById('fileInput');
+        const dropArea = document.getElementById('dropArea');
+        const preview = document.getElementById('preview');
+        
+        dropArea.addEventListener('click', () => fileInput.click());
+        
+        dropArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropArea.style.borderColor = '#4CAF50';
+            dropArea.style.background = '#e8f5e9';
+        });
+        
+        dropArea.addEventListener('dragleave', () => {
+            dropArea.style.borderColor = '#ccc';
+            dropArea.style.background = '';
+        });
+        
+        dropArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            const file = e.dataTransfer.files[0];
+            handleFile(file);
+        });
+        
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            handleFile(file);
+        });
+        
+        function handleFile(file) {
+            if (!file.type.match('image.*')) {
+                alert('Lütfen bir resim dosyası seçin!');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                preview.src = e.target.result;
+                preview.style.display = 'block';
+                dropArea.innerHTML = `<p>✅ "${file.name}" yüklendi</p>`;
+            };
+            reader.readAsDataURL(file);
+        }
+        
+        function generateIcons() {
+            if (!preview.src) {
+                alert('Lütfen önce bir resim yükleyin!');
+                return;
+            }
+            alert('Bu demo sürümüdür. Gerçek üretim için:\n1. RealFaviconGenerator.net kullanın\n2. Backend\'de Canvas API ile boyutlandırma yapın\n3. JsZip ile sıkıştırıp indirin');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mubelli.com</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8fafc; font-family: 'Inter', sans-serif; }
+        .pastel-green { background-color: #d1fae5; }
+        .pastel-blue { background-color: #dbeafe; }
+        .pastel-gold { background-color: #fef3c7; }
+    </style>
+</head>
+<body>
+
+<nav class="bg-white shadow-sm border-b sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+        <div class="font-bold text-xl text-slate-700">Logom</div>
+        <div class="hidden md:flex space-x-6 text-slate-600 font-medium">
+            <a href="#" class="hover:text-emerald-600">Home</a>
+            <a href="#" class="hover:text-emerald-600">Kuran</a>
+            <a href="#" class="hover:text-emerald-600">Hadis</a>
+            <a href="#" class="hover:text-emerald-600">Cevşen</a>
+            <a href="#" class="hover:text-emerald-600">Dualar</a>
+        </div>
+        <select class="bg-slate-100 border-none rounded-md px-2 py-1 text-sm outline-none">
+            <option>TR</option>
+            <option>EN</option>
+            <option>FR</option>
+        </select>
+    </div>
+</nav>
+
+<main class="max-w-6xl mx-auto px-4 py-8">
+
+<div class="flex flex-col lg:flex-row gap-6 items-start">
+
+    <aside class="w-full lg:w-80 space-y-4 lg:sticky lg:top-24">
+        
+        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+            <h3 class="font-bold text-slate-700 text-sm mb-4 flex items-center">
+                <i class="fa-solid fa-palette mr-2 text-emerald-500"></i> Görsel Kaynağı
+            </h3>
+            <div class="space-y-3">
+                <select class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 outline-none focus:border-emerald-500">
+                    <option>Hazır Manzara Teması</option>
+                    <option>Kullanıcı Koleksiyonu</option>
+                    <option>Dinamik İslami Sanatlar</option>
+                </select>
+                <button class="w-full py-2.5 bg-emerald-600 text-white rounded-xl font-bold text-xs shadow-md shadow-emerald-100">
+                    <i class="fa-solid fa-cloud-arrow-up mr-2"></i> Kendi Görselini Yükle
+                </button>
+            </div>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+            <h3 class="font-bold text-slate-700 text-sm mb-4 flex items-center">
+                <i class="fa-solid fa-layer-group mr-2 text-emerald-500"></i> Ekran Widget'ları
+            </h3>
+            <div class="space-y-3">
+                <div class="flex items-center justify-between p-2 hover:bg-slate-50 rounded-lg transition">
+                    <span class="text-xs font-semibold text-slate-600">Namaz Vakti & Saat</span>
+                    <div class="w-10 h-5 bg-emerald-500 rounded-full relative cursor-pointer">
+                        <div class="absolute right-1 top-1 bg-white w-3 h-3 rounded-full"></div>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between p-2 hover:bg-slate-50 rounded-lg transition">
+                    <span class="text-xs font-semibold text-slate-600">Günün Ayet/Hadis/Cevşen</span>
+                    <div class="w-10 h-5 bg-emerald-500 rounded-full relative cursor-pointer">
+                        <div class="absolute right-1 top-1 bg-white w-3 h-3 rounded-full"></div>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between p-2 hover:bg-slate-50 rounded-lg transition">
+                    <span class="text-xs font-semibold text-slate-600">Site Başlığı (Logo)</span>
+                    <div class="w-10 h-5 bg-slate-200 rounded-full relative cursor-pointer">
+                        <div class="absolute left-1 top-1 bg-white w-3 h-3 rounded-full"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+            <h3 class="font-bold text-slate-700 text-sm mb-4 flex items-center">
+                <i class="fa-solid fa-sliders mr-2 text-emerald-500"></i> Teknik Ayarlar
+            </h3>
+            <div class="space-y-4">
+                <div>
+                    <div class="flex justify-between text-[10px] font-bold text-slate-400 uppercase mb-2">
+                        <span>Geçiş Süresi</span>
+                        <span class="text-emerald-600">15 Saniye</span>
+                    </div>
+                    <input type="range" class="w-full h-1.5 bg-slate-100 rounded-lg appearance-none accent-emerald-500">
+                </div>
+                <div class="flex gap-2">
+                    <button class="flex-1 py-2 bg-slate-100 rounded-lg text-[10px] font-bold text-slate-600">RASTGELE</button>
+                    <button class="flex-1 py-2 bg-emerald-50 rounded-lg text-[10px] font-bold text-emerald-600 border border-emerald-100">SIRALI</button>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <section class="flex-1 w-full">
+        <div class="bg-slate-900 rounded-3xl shadow-2xl overflow-hidden border-8 border-slate-800 relative group">
+            
+            <div class="aspect-video w-full relative">
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=2070&auto=format&fit=crop" 
+                     class="w-full h-full object-cover opacity-80" alt="Screen Saver">
+                
+                <div class="absolute top-0 left-0 right-0 p-8 flex justify-between items-start bg-gradient-to-b from-black/60 to-transparent">
+                    <div class="text-white">
+                        <div class="text-6xl font-light tracking-tighter">14:45</div>
+                        <div class="text-sm font-medium opacity-80 uppercase tracking-widest mt-1">12 Ocak 2026, Pazartesi</div>
+                    </div>
+                    
+                    <div class="text-right">
+                        <div class="bg-emerald-600/80 backdrop-blur-md px-4 py-2 rounded-2xl border border-white/20">
+                            <div class="text-[10px] font-bold text-emerald-100 uppercase tracking-widest">Sıradaki Vakit: İkindi</div>
+                            <div class="text-2xl font-bold text-white">01:12:45 <span class="text-sm font-normal opacity-70">kaldı</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="absolute inset-0 flex items-center justify-center p-12 pointer-events-none">
+                    <div class="max-w-3xl text-center space-y-6">
+                        <span class="px-4 py-1 bg-white/10 backdrop-blur-md rounded-full text-[10px] font-bold text-white border border-white/20 uppercase tracking-[0.3em]">Günün Ayet-i Kerimesi</span>
+                        
+                        <div dir="rtl" class="text-4xl md:text-5xl text-white font-serif leading-relaxed drop-shadow-lg">
+                            فَإِنَّ مَعَ الْعُسْرِ يُسْرًا
+                        </div>
+                        
+                        <div class="text-xl md:text-2xl text-emerald-50 font-light italic leading-relaxed drop-shadow-md">
+                            "Demek ki, zorlukla beraber bir kolaylık vardır."
+                        </div>
+                        
+                        <div class="text-xs text-white/60 font-medium uppercase tracking-widest">İnşirah Suresi, 5. Ayet</div>
+                    </div>
+                </div>
+
+                <div class="absolute bottom-0 left-0 right-0 p-8 flex justify-between items-end bg-gradient-to-t from-black/60 to-transparent">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-emerald-600 rounded-xl flex items-center justify-center text-white shadow-lg">
+                            <i class="fa-solid fa-kaaba text-xl"></i>
+                        </div>
+                        <div class="text-white font-black text-xl tracking-tighter italic">HUZUR<span class="text-emerald-400">YOLU</span></div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <button class="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white flex items-center justify-center hover:bg-white/20 transition">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <button class="px-6 py-2 rounded-full bg-emerald-600 text-white font-bold text-sm shadow-lg hover:bg-emerald-700 transition">
+                            <i class="fa-solid fa-expand mr-2"></i> TAM EKRAN
+                        </button>
+                        <button class="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white flex items-center justify-center hover:bg-white/20 transition">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="mt-4 p-4 bg-emerald-50 border border-emerald-100 rounded-2xl flex items-start gap-3">
+            <i class="fa-solid fa-circle-info text-emerald-600 mt-1"></i>
+            <p class="text-xs text-emerald-800 leading-relaxed">
+                <strong>İpucu:</strong> Akıllı TV veya Tabletinizde kullanırken "Tam Ekran" butonuna basın. Cihazınızın uyku modunu kapatmayı unutmayın. Görseller 15 saniyede bir, ayet/hadis metinleri ise her görselle birlikte değişecektir.
+            </p>
+        </div>
+    </section>
+
+</div>
+
+</main>
+
+<footer class="mt-20 py-8 text-center text-slate-400 text-sm">
+    &copy; 2024 Tasarım Rehberi. Tüm hakları saklıdır.
+</footer>
+
+</body>
+</html>
